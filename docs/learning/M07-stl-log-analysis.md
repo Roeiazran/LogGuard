@@ -29,7 +29,6 @@ in `exercises/`. Add regression tests.
 - [ ] Processing is still line by line; no container holds all lines or records.
 - [ ] The exercise uses at least one STL algorithm with a lambda on a container.
 - [ ] All `ctest` tests pass.
-- [ ] In review, the developer justifies the container choice and the incremental processing.
 
 ## Learning resources
 <!-- Added by the developer. -->

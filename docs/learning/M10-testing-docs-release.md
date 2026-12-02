@@ -26,7 +26,6 @@ and run commands, the features, the limitations and the future roadmap. Add no n
 - [ ] All tests pass in both Debug and Release builds. A deliberately broken check fails in Release as well (the change is then reverted).
 - [ ] Following only the README, a fresh clone in a new directory configures, builds, tests and runs successfully.
 - [ ] The README lists features, limitations and the roadmap; every command in it was actually executed.
-- [ ] In review, the developer explains the architecture, fixes a small bug presented during the review, and describes one design trade-off.
 - [ ] Optional: tag `v0.1.0`.
 
 ## Learning resources

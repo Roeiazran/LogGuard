@@ -28,7 +28,6 @@ need to outperform the rule.
 - [ ] Every model and threshold choice is made using only training and validation data; the test set is evaluated once afterwards (documented).
 - [ ] Validation and test precision, recall, F1 and confusion matrices are recorded for both detectors, together with the class balance.
 - [ ] Limitations are recorded.
-- [ ] In review, the developer explains false positives and false negatives in this context, and the measured results.
 
 ## Learning resources
 <!-- Added by the developer. -->

@@ -27,7 +27,6 @@ CLI into appropriate files. Keep the build and the parser tests working, and add
 - [ ] Parser, analyzer and CLI are in separate header/source files; every header has an include guard (or `#pragma once`).
 - [ ] The application and the tests share the same parser and analyzer code; the code is not duplicated.
 - [ ] From an empty build directory, the build and `ctest` (parser and analyzer tests) succeed.
-- [ ] In review, the developer explains the role of a header, a source file and a CMake target.
 
 ## Learning resources
 <!-- Added by the developer. -->

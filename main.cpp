@@ -1,9 +1,54 @@
 #include <iostream>
+#include <cstdlib>
+#include <fstream>
+#include <string>
 
-int main() {
+bool printLines(std::ifstream& file) {
 
-    std::cout << "LogGuard" << '\n';
-    std::cout << "Usage: logguard <log-file> [error-threshold]" << '\n';
+    std::string line;
+    std::size_t count = 0;
 
-    return 0;
+    while (std::getline(file, line)) {
+
+        ++count;
+        std::cout << line << '\n';
+    }
+
+    // Normal completion ends with eofbit set; anything else is a read failure.
+    // Directory paths: on macOS (libc++), opening a directory succeeds and the
+    // first read reports end-of-file, so a directory is treated as an empty
+    // file ("Total lines: 0", exit 0). This was tested and is a known limitation.
+    if (!file.eof() || file.bad()) {
+        return false;
+    }
+
+    std::cout << "Total lines: " << count << '\n';
+    return true;
+}
+
+
+int main(int argc, char** argv) {
+
+    if (argc != 2) {
+        std::cerr << "Invalid arguments" << '\n';
+        std::cerr << "Usage: logguard <log-file>" << '\n';
+        return EXIT_FAILURE;
+    }
+
+    std::string path = argv[1]; 
+    std::ifstream file (path);
+
+    if (!file.is_open()) {
+        std::cerr << "Error: cannot open file " << path << '\n';
+        return EXIT_FAILURE;
+    }
+
+    bool readSuccess = printLines(file);
+
+    if (!readSuccess) {
+        std::cerr << "Failed to read file: " << path << '\n';
+        return EXIT_FAILURE;
+    }
+ 
+    return EXIT_SUCCESS;
 }

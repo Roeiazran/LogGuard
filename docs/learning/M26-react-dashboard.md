@@ -27,7 +27,6 @@ TypeScript or elaborate design system.
 - [ ] API errors and an empty history are shown as clear states.
 - [ ] Log text containing HTML is rendered as text.
 - [ ] How to build and serve the frontend is documented.
-- [ ] In review, the developer explains component state and the request flow.
 
 ## Learning resources
 <!-- Added by the developer. -->

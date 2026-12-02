@@ -28,7 +28,6 @@ exists. Do not replace `std::ifstream` with manual allocation.
 - [ ] The exercise output shows when automatic and dynamic objects are constructed and destroyed, including destruction order at scope exit.
 - [ ] The exercise shows an RAII object releasing its resource on scope exit, including through an early `return`.
 - [ ] The exercise contains no leaks: every `new` has a matching `delete`, or the exercise explains a deliberate leak.
-- [ ] In review, the developer finds and explains a dangling reference or pointer in a short code snippet.
 - [ ] The reader still has no manual `new`/`delete`; any change to it is justified in the commit message.
 - [ ] All M02 checks still pass.
 

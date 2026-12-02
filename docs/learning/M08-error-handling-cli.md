@@ -27,7 +27,6 @@ and I/O failures must stay fatal. Add representative automated or command-line c
 - [ ] Malformed records are still counted with exit code 0; a missing file still gives a nonzero exit code.
 - [ ] The threshold cases above are covered by automated tests or scripted command-line checks.
 - [ ] All existing parser and analyzer tests pass.
-- [ ] In review, the developer justifies the chosen error-handling approach and fixes a small bug presented during the review.
 
 ## Learning resources
 <!-- Added by the developer. -->

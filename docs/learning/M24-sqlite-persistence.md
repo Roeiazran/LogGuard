@@ -29,7 +29,6 @@ only, never raw log messages or uploaded files. Persistence stays optional for t
 - [ ] Database errors (for example an unwritable path) produce a clear error, not a crash.
 - [ ] Tests use a temporary database and pass under `ctest`.
 - [ ] No raw log text is stored; the database file is ignored by Git; the CLI works without persistence.
-- [ ] In review, the developer explains why bound parameters matter.
 
 ## Learning resources
 <!-- Added by the developer. -->

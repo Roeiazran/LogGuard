@@ -26,7 +26,6 @@ their results. Keep the sequential CLI working.
 - [ ] Across at least 100 scripted repeated runs, the merged counts equal a sequential reference.
 - [ ] Any shared mutable state is protected; the synchronization choice is explained in a code comment.
 - [ ] The CLI and all `ctest` tests still pass.
-- [ ] In review, the developer explains a race condition and the chosen synchronization.
 
 ## Learning resources
 <!-- Added by the developer. -->

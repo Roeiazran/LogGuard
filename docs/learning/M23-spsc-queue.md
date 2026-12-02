@@ -29,7 +29,6 @@ the ownership, shutdown and backpressure contracts.
 - [ ] Stress test: a producer pushes at least 1,000,000 sequential values; the consumer receives each exactly once, in order, across repeated runs.
 - [ ] A comparison with the mutex-based queue is documented (method and results), without a guaranteed-speedup claim.
 - [ ] Whether the underlying atomics are lock-free on the tested platform is recorded.
-- [ ] In review, the developer explains why the memory orders are correct under SPSC assumptions.
 
 ## Learning resources
 <!-- Added by the developer. -->

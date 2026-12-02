@@ -32,7 +32,6 @@ application without a genuine ownership need.
 - [ ] A `shared_ptr` exercise shows `use_count` changes. A cycle is broken with `weak_ptr`, and the destructors run.
 - [ ] The application contains no new smart pointers without a documented ownership need; its value types follow the Rule of Zero.
 - [ ] The application builds and all `ctest` tests pass.
-- [ ] In review, the developer explains: copy vs. move; why `std::move` does not move anything; why a `unique_ptr` cannot be copied; when shared ownership is appropriate.
 
 ## Learning resources
 <!-- Added by the developer. -->

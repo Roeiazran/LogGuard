@@ -29,7 +29,6 @@ into LogGuard only if a concrete product requirement justifies it; otherwise kee
 - [ ] A function or class template is instantiated with at least two different types.
 - [ ] A short comparison of the exercise with the current analyzer, and the integration decision, is recorded in the personal notes.
 - [ ] Application behavior is unchanged and all `ctest` tests pass.
-- [ ] In review, the developer explains virtual dispatch, object slicing and the purpose of a virtual destructor.
 
 ## Learning resources
 <!-- Added by the developer. -->

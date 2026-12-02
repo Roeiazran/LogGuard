@@ -29,7 +29,6 @@ reader. Keep the production reader unchanged unless a concrete improvement is ju
 - [ ] The exercise reports a nonexistent file and a permission-denied file using `errno`, and exits nonzero.
 - [ ] Every opened file descriptor is closed on every path, including error paths.
 - [ ] The production reader is unchanged, or the change is justified in the commit message.
-- [ ] In review, the developer explains what a file descriptor is and how partial reads are handled.
 
 ## Learning resources
 <!-- Added by the developer. -->

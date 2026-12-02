@@ -32,7 +32,6 @@ executable registered with CTest. Do not add an external test framework.
 - [ ] Temporarily breaking one expected value makes `ctest` fail (the change is then reverted).
 - [ ] A test shows that a parsed record stays valid after the source line string is changed or destroyed.
 - [ ] M02 behavior for missing and empty files is unchanged.
-- [ ] In review, the developer explains why a parse failure is not a fatal file error.
 
 ## Learning resources
 <!-- Added by the developer. -->

@@ -185,7 +185,7 @@ For each milestone:
 4. Write and run the application or exercises yourself. Claude may review, explain errors, run verification commands and provide progressive hints; it must not implement or solve exercises unless explicitly asked.
 5. Check the milestone's Done when criteria, explain the changes and record actual test results and learning sources. Commit the real work and update progress with the learner's approval before advancing.
 
-No long diagnostic exams, formal mastery matrices, separate gate documents or extensive advance lesson generation. No paid course or external certificate is required. The core language exercises are intentional training, not additional product requirements. Continue interview practice separately for topics that need greater depth.
+No long diagnostic exams, formal mastery matrices, separate gate documents or extensive advance lesson generation. Understanding is assessed in the ChatGPT learning sessions; "the learner can explain…" items in the Done-when criteria below are not separately verified during code review. No paid course or external certificate is required. The core language exercises are intentional training, not additional product requirements. Continue interview practice separately for topics that need greater depth.
 
 ## 5. Minimal repository and build
 

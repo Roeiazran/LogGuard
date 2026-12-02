@@ -1,6 +1,6 @@
 # M01 — Project setup and first executable
 
-**Status:** Implementing
+**Status:** Done
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -21,14 +21,13 @@ with CMake using an out-of-source build directory. Add a minimal README and a `.
 directories or libraries.
 
 ## Acceptance criteria
-- [ ] From an empty build directory, configure and build succeed from the command line with no errors.
-- [ ] Running the executable prints "LogGuard" and a usage line, and exits with code 0.
-- [ ] `CMakeLists.txt` requires C++20.
-- [ ] After building, `git status` shows no build artifacts (the build directory is ignored).
-- [ ] README states what the project is and lists the exact configure, build, and run commands.
-- [ ] No unused directories, libraries, or files exist.
-- [ ] The first commit is pushed to GitHub.
-- [ ] In review, the developer explains how source code becomes an executable and reproduces the build without notes.
+- [x] From an empty build directory, configure and build succeed from the command line with no errors.
+- [x] Running the executable prints "LogGuard" and a usage line, and exits with code 0.
+- [x] `CMakeLists.txt` requires C++20.
+- [x] After building, `git status` shows no build artifacts (the build directory is ignored).
+- [x] README states what the project is and lists the exact configure, build, and run commands.
+- [x] No unused directories, libraries, or files exist.
+- [x] The first commit is pushed to GitHub.
 
 ## Learning resources
 - LearnCpp: https://www.learncpp.com/

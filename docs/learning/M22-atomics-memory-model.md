@@ -29,7 +29,6 @@ Keep the production queue unchanged.
 - [ ] The publication example uses a release store and an acquire load, with a comment justifying each memory order.
 - [ ] The `is_lock_free` results for the atomic types used are recorded for the tested platform.
 - [ ] The production queue is unchanged, and all existing tests pass.
-- [ ] In review, the developer explains why an atomic counter does not make compound operations thread-safe.
 
 ## Learning resources
 <!-- Added by the developer. -->
