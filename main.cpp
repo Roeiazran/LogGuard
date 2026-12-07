@@ -3,15 +3,31 @@
 #include <fstream>
 #include <string>
 
-bool printLines(std::ifstream& file) {
+#include "parser.hpp"
+
+bool countAndPrintLines(std::ifstream& file) {
 
     std::string line;
-    std::size_t count = 0;
+    std::size_t validCount = 0;
+    std::size_t malformedCount = 0;
+    std::size_t totalCount = 0;
 
     while (std::getline(file, line)) {
+        totalCount++;
+        std::optional<LogRecord> optRecord = parseLine(line);
 
-        ++count;
-        std::cout << line << '\n';
+        if (!optRecord) {
+            malformedCount++;
+            continue;
+        }
+
+        validCount++;
+        
+        const LogRecord& record = optRecord.value();
+
+        std::cout << "Timestamp: " << record.timestamp 
+            << ", Severity: " << valueBySeverity(record.severity)
+            << ", Message: " << record.message << '\n';
     }
 
     // Normal completion ends with eofbit set; anything else is a read failure.
@@ -22,7 +38,10 @@ bool printLines(std::ifstream& file) {
         return false;
     }
 
-    std::cout << "Total lines: " << count << '\n';
+    std::cout << "Total lines: " << totalCount << '\n'
+        << "Valid: " << validCount << '\n'
+        << "Malformed: " << malformedCount << '\n';
+
     return true;
 }
 
@@ -43,7 +62,7 @@ int main(int argc, char** argv) {
         return EXIT_FAILURE;
     }
 
-    bool readSuccess = printLines(file);
+    bool readSuccess = countAndPrintLines(file);
 
     if (!readSuccess) {
         std::cerr << "Failed to read file: " << path << '\n';

@@ -1,6 +1,6 @@
 # M04 — Parse structured records
 
-**Status:** Not started
+**Status:** Implementing
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -37,4 +37,21 @@ executable registered with CTest. Do not add an external test framework.
 <!-- Added by the developer. -->
 
 ## Personal notes
-<!-- Added by the developer. -->
+**Topics studied:** structs and aggregate initialization; default member initializers; structs vs. classes;
+unscoped and scoped enumerations, enum type safety and explicit conversions; value semantics and memberwise copying;
+reference semantics and pointer aliasing; returning objects by value; string operations (`empty()`, `find()`,
+`substr()`, `npos`, comparison); parsing with `std::istringstream`, token extraction, whitespace handling, `std::ws`
+and `std::getline`; const correctness; `std::optional` (`std::nullopt`, `has_value()`, `value()`), optional
+ownership and object lifetime; input validation and malformed records; recoverable vs. fatal errors; separation of
+concerns; function declarations and definitions; header/source separation and include guards; unit testing without
+external frameworks; assertions, `NDEBUG` and assertion side effects; CMake test registration and CTest; test failure
+detection through exit codes.
+
+**Learning assessment (ChatGPT):** Completed all nine theoretical lessons, all lesson-level assessments and the final
+combined assessment. Showed strong understanding of structs, enums, optional results, modularity, error
+classification and unit testing, and sufficient understanding of string parsing and value semantics to proceed. Based
+on theoretical questions and code-tracing exercises; practical mastery not yet verified.
+
+**Areas for practical reinforcement:**
+- Separating parsing responsibility from application-level error accounting.
+- Distinguishing assertion failure and abnormal termination from an explicit nonzero exit code.
