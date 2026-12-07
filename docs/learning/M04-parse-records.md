@@ -1,6 +1,6 @@
 # M04 — Parse structured records
 
-**Status:** Implementing
+**Status:** Done
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -25,13 +25,13 @@ continue processing. Isolate the parser so it can be tested. Add a `tests/` dire
 executable registered with CTest. Do not add an external test framework.
 
 ## Acceptance criteria
-- [ ] Each valid line yields a record with a timestamp, an `enum class` severity, and a message.
-- [ ] A multi-word message is preserved.
-- [ ] Blank lines, unknown severities, and lines with missing fields are counted as malformed and skipped. Processing continues, and the exit code is 0.
-- [ ] `ctest` runs the parser tests and they pass. The tests cover: a valid record, a multi-word message, an unknown severity, a blank line, a missing severity, and a missing message.
-- [ ] Temporarily breaking one expected value makes `ctest` fail (the change is then reverted).
-- [ ] A test shows that a parsed record stays valid after the source line string is changed or destroyed.
-- [ ] M02 behavior for missing and empty files is unchanged.
+- [x] Each valid line yields a record with a timestamp, an `enum class` severity, and a message.
+- [x] A multi-word message is preserved.
+- [x] Blank lines, unknown severities, and lines with missing fields are counted as malformed and skipped. Processing continues, and the exit code is 0.
+- [x] `ctest` runs the parser tests and they pass. The tests cover: a valid record, a multi-word message, an unknown severity, a blank line, a missing severity, and a missing message.
+- [x] Temporarily breaking one expected value makes `ctest` fail (the change is then reverted).
+- [x] A test shows that a parsed record stays valid after the source line string is changed or destroyed.
+- [x] M02 behavior for missing and empty files is unchanged.
 
 ## Learning resources
 <!-- Added by the developer. -->

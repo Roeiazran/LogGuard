@@ -197,6 +197,16 @@ Initially retain only `README.md`, `docs/ARCHITECTURE.md` (this document) and on
 - M04: add `tests/` and the first CTest target.
 - M05: organize `src/` and `include/` only as needed; avoid empty or speculative directories.
 
+**Engineering ADRs.** Record major engineering decisions as short Architecture Decision Records in `docs/adr/`,
+one file per decision (`NNNN-short-title.md`), each containing Status, Context, Decision, Alternatives considered and
+Consequences. A decision is major when it chooses between viable alternatives with lasting consequences beyond the
+current milestone: build and module structure, external dependencies, error-handling strategy, concurrency model,
+data formats and persistence, interfaces between components, and deployment. Local implementation details, naming
+and formatting are not ADRs. Most milestones add none; likely candidates are M04 (shared parser library and test
+approach), M05, M08, M13, M19–M20, M23–M24 and M27. Write an ADR in the milestone where the decision is made, from the
+developer's own decision and rationale; when a later decision replaces one, mark the old ADR as superseded rather
+than editing it.
+
 Use the existing macOS or Linux toolchain. A Linux setup, compiler internals, Docker or a particular compiler brand is not a prerequisite. All repository documentation (including personal notes in the learning files), source code, comments and commits are English. Interactive tutoring with ChatGPT is in Hebrew. Archive the older architectures outside the active repository. Introduce Linux and Docker at the milestones below, not during initial setup.
 
 ## 6. Planned extensions — after v0.1.0
