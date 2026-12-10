@@ -1,13 +1,10 @@
 #include "parser.hpp"
+#include "check.hpp"
+
+
 #include <iostream>
 #include <cstdlib>
 
-void check(bool condition, const std::string& description, int& failures) {
-    if (!condition) {
-        std::cerr << "FAIL: " << description << '\n';
-        ++failures;
-    }
-}
 
 void testValidRecord(int& failures) {
 
