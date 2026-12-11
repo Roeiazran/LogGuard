@@ -1,70 +1,53 @@
-#include <string>
+#include "exercises.hpp"
+
+#include <cstdlib>
 #include <iostream>
+#include <limits>
 
-class Tracer {
-private:
-    const std::string _name;
 
-public:
+int main() {
 
-    Tracer(const std::string& name) : _name{name} {
-        std::cout << "Construct: " << _name << '\n';
+    while (true) {
+        std::cout << "\nExercises:\n"
+                  << "  1. Lifetime and RAII (M03)\n"
+                  << "  2. Copy and move (M06)\n"
+                  << "  3. Unique ownership (M06)\n"
+                  << "  4. Shared ownership (M06)\n"
+                  << "  0. Quit\n"
+                  << "Choose an exercise: ";
+
+        int choice = 0;
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) {
+                // End of input (Ctrl+D or a closed pipe): stop instead of looping forever.
+                std::cout << '\n';
+                return EXIT_SUCCESS;
+            }
+            // Not a number: clear the error state and discard the rest of the line.
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cerr << "Please enter a number.\n";
+            continue;
+        }
+
+        switch (choice) {
+        case 1:
+            runLifetime();
+            break;
+        case 2:
+            runCopyMove();
+            break;
+        case 3:
+            runUniqueOwnership();
+            break;
+        case 4:
+            runSharedOwnership();
+            break;
+        case 0:
+            return EXIT_SUCCESS;
+        default:
+            std::cerr << "Unknown exercise: " << choice << '\n';
+            break;
+        }
     }
-
-    ~Tracer() {
-        std::cout << "Destroy: " << _name << '\n';
-    }
-};
-
-
-class Owner {
-private:
-    Tracer *t;
-
-public:
-
-    Owner(const std::string& name): t{new Tracer{name}} {
-        std::cout << "Owner construct: " << name << '\n';
-    }
-
-    ~Owner() {
-
-        std::cout << "Owner Destroy" << '\n';
-        delete this->t;
-    }
-};
-
-void func(bool error) {
-
-    Owner o = Owner{"O"};
-
-    if (error) {
-        return;
-    }
-}
-
-int main(int argc, char ** args) {
-
-    Tracer a = Tracer{"A"};
-    Tracer b = Tracer{"B"};
-    Tracer * e = nullptr;
-
-    {
-        std::cout << "enter inner scope" << '\n';
-        Tracer c = Tracer{"C"};
-        e = new Tracer{"E"};
-
-        std::cout << "leave inner scope" << '\n';
-    }
-
-    Tracer d = Tracer{"D"};
-    delete e;
-    e = nullptr;
-
-    std::cout << "func(true): early return;" << '\n';
-    func(true);
-    std::cout << "func(false);" << '\n';
-    func(false);
-
-    return 0;
 }

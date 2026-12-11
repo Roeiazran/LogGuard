@@ -1,6 +1,6 @@
 # M06 — Copy, move and smart pointers
 
-**Status:** Not started
+**Status:** Implementing
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -37,4 +37,19 @@ application without a genuine ownership need.
 <!-- Added by the developer. -->
 
 ## Personal notes
-<!-- Added by the developer. -->
+**Topics studied:** copy constructor and copy assignment; shallow and deep copy; value and reference semantics;
+lvalues and rvalues; move constructor and move assignment; self-assignment and self-move assignment; `std::move` and
+moved-from objects; Rule of Zero, Rule of Three and Rule of Five; RAII and resource ownership; `std::unique_ptr` and
+`std::make_unique`; `std::shared_ptr` and `std::make_shared`; reference counting and circular references;
+`std::weak_ptr` and `lock()`; defaulted and deleted special member functions.
+
+**Learning assessment (ChatGPT):** Completed all nine theoretical lessons and the lesson-level assessments. Showed
+strong understanding of copy and move semantics, resource management and RAII, and good understanding of smart
+pointers and ownership models. Based on theoretical questions and code-tracing exercises; practical mastery not yet
+verified.
+
+**Areas for practical reinforcement:**
+- Handling self-assignment and allocation failures during deep copying.
+- Distinguishing ownership from access to a resource.
+- Understanding `std::move` as a cast rather than an ownership transfer.
+- Understanding how `weak_ptr::lock()` affects reference counting and behaves after resource destruction.
