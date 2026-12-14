@@ -1,6 +1,6 @@
 # M06 — Copy, move and smart pointers
 
-**Status:** Implementing
+**Status:** Done
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -26,12 +26,12 @@ Review LogGuard's value types and keep the Rule of Zero where it is sufficient. 
 application without a genuine ownership need.
 
 ## Acceptance criteria
-- [ ] A copy/move exercise prints which special member function runs in each case (copy construct, copy assign, move construct, move assign).
-- [ ] The deep-copy exercise shows that modifying the copy does not affect the original.
-- [ ] A `unique_ptr` exercise transfers ownership by move. An attempt to copy is shown (commented out) with the compiler error explained.
-- [ ] A `shared_ptr` exercise shows `use_count` changes. A cycle is broken with `weak_ptr`, and the destructors run.
-- [ ] The application contains no new smart pointers without a documented ownership need; its value types follow the Rule of Zero.
-- [ ] The application builds and all `ctest` tests pass.
+- [x] A copy/move exercise prints which special member function runs in each case (copy construct, copy assign, move construct, move assign).
+- [x] The deep-copy exercise shows that modifying the copy does not affect the original.
+- [x] A `unique_ptr` exercise transfers ownership by move. An attempt to copy is shown (commented out) with the compiler error explained.
+- [x] A `shared_ptr` exercise shows `use_count` changes. A cycle is broken with `weak_ptr`, and the destructors run.
+- [x] The application contains no new smart pointers without a documented ownership need; its value types follow the Rule of Zero.
+- [x] The application builds and all `ctest` tests pass.
 
 ## Learning resources
 <!-- Added by the developer. -->

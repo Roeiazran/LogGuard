@@ -1,9 +1,9 @@
 #include "cli.hpp"
 #include <string>
-#include <optional>
 #include <cstdlib>
 #include <iostream>
 #include <fstream>
+#include <initializer_list>
 
 
 #include "parser.hpp"
@@ -11,23 +11,13 @@
 
 
 namespace {
-    bool countAndPrintLines(std::ifstream& file) {
+    bool analyzeFile(std::ifstream& file) {
 
         std::string line;
         Analyzer analyzer;
 
         while (std::getline(file, line)) {
-            
-            std::optional<LogRecord> optRecord = parseLine(line);
-            analyzer.add(optRecord);
-
-            if (!optRecord) continue;
-
-            const LogRecord& record = optRecord.value();
-
-            std::cout << "Timestamp: " << record.timestamp 
-                << ", Severity: " << valueBySeverity(record.severity)
-                << ", Message: " << record.message << '\n';
+            analyzer.add(parseLine(line));
         }
 
         // Normal completion ends with eofbit set; anything else is a read failure.
@@ -41,6 +31,13 @@ namespace {
         std::cout << "Total lines: " << analyzer.getTotal() << '\n'
             << "Valid: " << analyzer.getValid() << '\n'
             << "Malformed: " << analyzer.getMalformed() << '\n';
+            
+        for (Severity s : {Severity::Info, Severity::Warning, Severity::Error }) {
+            std::cout << valueBySeverity(s) << ": " << analyzer.getCount(s) << '\n';
+        }
+        
+        std::cout << "Alert: " << (analyzer.hasAlert() ? "yes" : "no") 
+            << " (ERROR threshold: " << analyzer.getErrorThreshold() << ')' << '\n';
 
         return true;
     }
@@ -63,7 +60,7 @@ int runCli(int argc, char** argv) {
         return EXIT_FAILURE;
     }
 
-    bool readSuccess = countAndPrintLines(file);
+    bool readSuccess = analyzeFile(file);
 
     if (!readSuccess) {
         std::cerr << "Failed to read file: " << path << '\n';

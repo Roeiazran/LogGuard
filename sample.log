@@ -1,3 +1,9 @@
 2026-11-29T10:30:00 INFO Server started
 2026-11-29T10:30:01 ERROR Connection failed
-2026-11-29T10:30:02 WARN High CPU usage
+2026-11-29T10:30:02 DEBUG Cache miss
+2026-11-29T10:30:03 info Lowercase severity
+2026-11-29T10:30:04 WARN High CPU usage
+
+2026-11-29T10:30:05 ERROR Disk full
+2026-11-29T10:30:06 ERROR
+just some text

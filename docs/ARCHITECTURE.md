@@ -10,7 +10,7 @@
 
 The MVP analyzes one local text file per run. It reads lines incrementally, parses valid records, counts severity levels and malformed records, and reports an alert when the ERROR count reaches a configurable threshold. It retains counters and the current record, not the whole file. It does not use machine learning or predict failures.
 
-Example input (`sample.log`):
+Example input:
 
 ```text
 2026-11-29T10:30:00 INFO Server started

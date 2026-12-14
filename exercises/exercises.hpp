@@ -5,5 +5,6 @@ void runLifetime();
 void runCopyMove();
 void runUniqueOwnership();
 void runSharedOwnership();
+void runStlAlgorithms();
 
 #endif // LOGGUARD_EXERCISES_HPP

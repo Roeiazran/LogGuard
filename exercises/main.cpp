@@ -13,6 +13,7 @@ int main() {
                   << "  2. Copy and move (M06)\n"
                   << "  3. Unique ownership (M06)\n"
                   << "  4. Shared ownership (M06)\n"
+                  << "  5. STL algorithms (M07)\n"
                   << "  0. Quit\n"
                   << "Choose an exercise: ";
 
@@ -42,6 +43,9 @@ int main() {
             break;
         case 4:
             runSharedOwnership();
+            break;
+        case 5:
+            runStlAlgorithms();
             break;
         case 0:
             return EXIT_SUCCESS;
