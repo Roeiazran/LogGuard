@@ -13,8 +13,12 @@ target_link_libraries(analyzer PUBLIC parser)
 target_include_directories(analyzer PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 
-add_executable(logguard src/main.cpp src/cli.cpp)
-target_link_libraries(logguard PRIVATE analyzer)
+add_library(cli src/cli.cpp)
+target_link_libraries(cli PRIVATE analyzer)
+target_include_directories(cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+add_executable(logguard src/main.cpp)
+target_link_libraries(logguard PRIVATE cli)
 
 add_subdirectory(exercises)
 

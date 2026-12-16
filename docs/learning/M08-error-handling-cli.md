@@ -1,6 +1,6 @@
 # M08 — Error handling and usable CLI
 
-**Status:** Not started
+**Status:** Implementing
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -32,4 +32,16 @@ and I/O failures must stay fatal. Add representative automated or command-line c
 <!-- Added by the developer. -->
 
 ## Personal notes
-<!-- Added by the developer. -->
+**Topics studied:** error-handling strategies and return values; `std::optional` and `std::nullopt`; exceptions
+(`throw`, `try` and `catch`); the `std::exception` hierarchy and `what()`; exception propagation and stack
+unwinding; basic and strong exception safety guarantees; recoverable vs. fatal errors; standard output, standard
+error and exit codes; numeric parsing with `std::from_chars` and `std::stoi`; error codes, partial parsing and
+integer overflow detection; debugging workflow and debugger operations; debug builds and regression testing.
+
+**Learning assessment (ChatGPT):** Completed all six theoretical lessons and the lesson-level assessments. Showed
+strong understanding of error-handling strategies, exceptions and RAII, and of the basic and strong exception safety
+guarantees; good understanding of CLI error reporting, numeric parsing and debugging. Based on theoretical questions
+and code-tracing exercises; practical mastery not yet verified.
+
+**Area for practical reinforcement:** checking both `ec` and `ptr` when validating numeric input with
+`std::from_chars`.
