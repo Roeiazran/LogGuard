@@ -1,6 +1,6 @@
 # M08 — Error handling and usable CLI
 
-**Status:** Implementing
+**Status:** Done
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -21,12 +21,12 @@ Make the ERROR threshold configurable through an optional positive integer argum
 and I/O failures must stay fatal. Add representative automated or command-line checks.
 
 ## Acceptance criteria
-- [ ] `logguard sample.log` uses threshold 2; `logguard sample.log 3` uses 3; the alert line shows the threshold used.
-- [ ] Each of these thresholds is rejected with a message on `stderr` and a nonzero exit code: `0`, `-1`, `abc`, `5x`, an empty string, and a value larger than the integer type can hold.
-- [ ] Extra arguments are rejected with a usage message and a nonzero exit code.
-- [ ] Malformed records are still counted with exit code 0; a missing file still gives a nonzero exit code.
-- [ ] The threshold cases above are covered by automated tests or scripted command-line checks.
-- [ ] All existing parser and analyzer tests pass.
+- [x] `logguard sample.log` uses threshold 2; `logguard sample.log 3` uses 3; the alert line shows the threshold used.
+- [x] Each of these thresholds is rejected with a message on `stderr` and a nonzero exit code: `0`, `-1`, `abc`, `5x`, an empty string, and a value larger than the integer type can hold.
+- [x] Extra arguments are rejected with a usage message and a nonzero exit code.
+- [x] Malformed records are still counted with exit code 0; a missing file still gives a nonzero exit code.
+- [x] The threshold cases above are covered by automated tests or scripted command-line checks.
+- [x] All existing parser and analyzer tests pass.
 
 ## Learning resources
 <!-- Added by the developer. -->

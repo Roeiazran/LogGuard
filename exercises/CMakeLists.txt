@@ -5,6 +5,8 @@ add_executable(exercise
     unique_ownership.cpp
     shared_ownership.cpp
     stl_algorithms.cpp
+    polymorphism.cpp
+    templates.cpp
 )
 
-target_link_libraries(exercise PRIVATE parser)
+target_link_libraries(exercise PRIVATE parser analyzer)

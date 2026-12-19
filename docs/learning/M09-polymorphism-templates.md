@@ -1,6 +1,6 @@
 # M09 — Interfaces, polymorphism and templates (fundamentals)
 
-**Status:** Not started
+**Status:** Done
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -23,15 +23,25 @@ function or class template. Compare the solutions with the existing concrete ana
 into LogGuard only if a concrete product requirement justifies it; otherwise keep the simple analyzer.
 
 ## Acceptance criteria
-- [ ] Two alert-rule implementations are used through one base-class reference or pointer, and the choice is made at runtime.
-- [ ] The exercise demonstrates object slicing and explains it in a comment.
-- [ ] A derived object owned through a base-class `std::unique_ptr` is destroyed correctly (a virtual destructor, with observable output).
-- [ ] A function or class template is instantiated with at least two different types.
-- [ ] A short comparison of the exercise with the current analyzer, and the integration decision, is recorded in the personal notes.
-- [ ] Application behavior is unchanged and all `ctest` tests pass.
+- [x] Two alert-rule implementations are used through one base-class reference or pointer, and the choice is made at runtime.
+- [x] The exercise demonstrates object slicing and explains it in a comment.
+- [x] A derived object owned through a base-class `std::unique_ptr` is destroyed correctly (a virtual destructor, with observable output).
+- [x] A function or class template is instantiated with at least two different types.
+- [x] A short comparison of the exercise with the current analyzer, and the integration decision, is recorded in the personal notes.
+- [x] Application behavior is unchanged and all `ctest` tests pass.
 
 ## Learning resources
 <!-- Added by the developer. -->
 
 ## Personal notes
-<!-- Added by the developer. -->
+**Topics studied:** inheritance and composition; virtual functions and `override`; abstract classes and
+interfaces; virtual destructors and object slicing; function and class templates; template instantiation and header
+organization; compile-time vs. runtime polymorphism; KISS, DRY and YAGNI.
+
+**Learning assessment (ChatGPT):** Theoretical learning completed; ready for implementation.
+
+**Areas for practical reinforcement:** static vs. dynamic types; object slicing when passing objects by value; safe
+polymorphic destruction using `std::unique_ptr`; template argument deduction and instantiation; choosing appropriate
+abstractions.
+
+**Integration decision:** Keep the simple analyzer; there is no real requirement for multiple alert rules yet.

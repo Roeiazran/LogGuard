@@ -6,5 +6,7 @@ void runCopyMove();
 void runUniqueOwnership();
 void runSharedOwnership();
 void runStlAlgorithms();
+void runPolymorphism();
+void runTemplates();
 
 #endif // LOGGUARD_EXERCISES_HPP

@@ -14,6 +14,8 @@ int main() {
                   << "  3. Unique ownership (M06)\n"
                   << "  4. Shared ownership (M06)\n"
                   << "  5. STL algorithms (M07)\n"
+                  << "  6. Polymorphism (M09)\n"
+                  << "  7. Templates (M09)\n"
                   << "  0. Quit\n"
                   << "Choose an exercise: ";
 
@@ -46,6 +48,12 @@ int main() {
             break;
         case 5:
             runStlAlgorithms();
+            break;
+        case 6:
+            runPolymorphism();
+            break;
+        case 7:
+            runTemplates();
             break;
         case 0:
             return EXIT_SUCCESS;
