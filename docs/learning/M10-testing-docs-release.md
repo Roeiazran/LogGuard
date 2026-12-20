@@ -1,6 +1,6 @@
 # M10 — Testing, documentation and first release
 
-**Status:** Implementing
+**Status:** Done
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -21,11 +21,11 @@ Consolidate the parser, analyzer and CLI checks, and verify the final behavior a
 and run commands, the features, the limitations and the future roadmap. Add no new infrastructure.
 
 ## Acceptance criteria
-- [ ] Every rule of the §1 contract is covered by at least one automated test: record format, malformed cases, fatal I/O errors, exit codes, threshold default and validation, alert rule.
-- [ ] An end-to-end test runs the executable on the committed sample and compares its output with the committed expected output.
-- [ ] All tests pass in both Debug and Release builds. A deliberately broken check fails in Release as well (the change is then reverted).
-- [ ] Following only the README, a fresh clone in a new directory configures, builds, tests and runs successfully.
-- [ ] The README lists features, limitations and the roadmap; every command in it was actually executed.
+- [x] Every rule of the §1 contract is covered by at least one automated test: record format, malformed cases, fatal I/O errors, exit codes, threshold default and validation, alert rule.
+- [x] An end-to-end test runs the executable on the committed sample and compares its output with the committed expected output.
+- [x] All tests pass in both Debug and Release builds. A deliberately broken check fails in Release as well (the change is then reverted).
+- [x] Following only the README, a fresh clone in a new directory configures, builds, tests and runs successfully.
+- [x] The README lists features, limitations and the roadmap; every command in it was actually executed.
 - [ ] Optional: tag `v0.1.0`.
 
 ## Learning resources
