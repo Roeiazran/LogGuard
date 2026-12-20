@@ -1,6 +1,6 @@
 # M10 — Testing, documentation and first release
 
-**Status:** Not started
+**Status:** Implementing
 **Estimated duration:** 1–2 days
 
 ## Learning topics
@@ -32,4 +32,10 @@ and run commands, the features, the limitations and the future roadmap. Add no n
 <!-- Added by the developer. -->
 
 ## Personal notes
-<!-- Added by the developer. -->
+**Topics studied:** unit, integration and end-to-end testing; boundary value analysis and regression testing;
+readable test names and the AAA (Arrange, Act, Assert) pattern; Debug and Release build configurations; assertions
+and `NDEBUG`; the CTest workflow and clean builds.
+
+**Learning assessment (ChatGPT):** Pre-implementation theoretical learning completed; ready for implementation.
+
+**Area for practical reinforcement:** verifying that failing tests are detected in Release.

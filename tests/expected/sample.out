@@ -1,0 +1,7 @@
+Total lines: 9
+Valid: 4
+Malformed: 5
+INFO: 1
+WARN: 1
+ERROR: 2
+Alert: yes (ERROR threshold: 2)

@@ -39,3 +39,19 @@ set_tests_properties(CliDefaultThreshold PROPERTIES
 add_test(NAME CliCustomThreshold COMMAND logguard ${SAMPLE} 3)
 set_tests_properties(CliCustomThreshold PROPERTIES
     PASS_REGULAR_EXPRESSION "Alert: no \\(ERROR threshold: 3\\)")
+
+# Exit code: no properties, so the test passes only on exit 0.
+# sample.log raises an alert at the default threshold and has malformed lines;
+# per §1 that is still a normal completion. (PASS_REGULAR_EXPRESSION above ignores
+# the exit code, so those tests cannot check this.)
+add_test(NAME CliAlertExitsZero COMMAND logguard ${SAMPLE})
+
+# End-to-end: the full output on the committed sample must match the committed
+# expected output, and the exit code must be 0.
+add_test(NAME EndToEndSample
+    COMMAND ${CMAKE_COMMAND}
+        -DPROGRAM=$<TARGET_FILE:logguard>
+        -DINPUT=${SAMPLE}
+        -DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/expected/sample.out
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/compare_output.cmake
+)

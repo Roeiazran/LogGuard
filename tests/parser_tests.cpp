@@ -61,6 +61,20 @@ void testRecordOwnsItsData(int& failures) {
     }
 }
 
+void testTimestampIsNotValidated(int& failures) {
+    // Arrange: the first token is not a date; §1 treats the timestamp as text.
+    const std::string line = "not-a-date INFO Server started";
+
+    // Act
+    std::optional<LogRecord> r = parseLine(line);
+
+    // Assert
+    check(r.has_value(), "non-date timestamp: parses", failures);
+    if (r) {
+        check(r->timestamp == "not-a-date", "non-date timestamp: kept as text", failures);
+    }
+}
+
 int main() {
 
     int failures = 0;
@@ -71,6 +85,7 @@ int main() {
     testMissingSeverity(failures);
     testMissingMessage(failures);
     testRecordOwnsItsData(failures);
+    testTimestampIsNotValidated(failures);
 
     return failures > 0 ? EXIT_FAILURE : EXIT_SUCCESS;
 }
