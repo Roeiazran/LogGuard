@@ -1,4 +1,4 @@
-# M24 — SQLite Persistence
+# M22 — SQLite Persistence
 
 ## Status
 Not started
@@ -13,11 +13,11 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Project Feature (P)
 
 ## Prerequisites
-M10, L04
+M10, L14
 
 ## Objective
 Add an optional repository that stores analysis summaries in SQLite, as LogGuard's first external library. It
-must stay optional: the portable core and the default CLI build and run without SQLite. M25 connects it to the
+must stay optional: the portable core and the default CLI build and run without SQLite. M24 connects it to the
 HTTP API.
 
 ## Learning Topics
@@ -27,7 +27,7 @@ HTTP API.
 - SQL: `CREATE TABLE IF NOT EXISTS`, `INSERT`, `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`; transactions (`BEGIN`, `COMMIT`, `ROLLBACK`).
 - The SQLite C API: `sqlite3_open_v2`, `sqlite3_close`, `sqlite3_prepare_v2`, `sqlite3_bind_*`, `sqlite3_step` and its return codes (`SQLITE_ROW`, `SQLITE_DONE`), `sqlite3_column_*`, `sqlite3_finalize`, `sqlite3_errmsg`.
 - SQL injection, and why bound parameters prevent it.
-- RAII for C resources: owners for the connection and for statements, using `std::unique_ptr` with a custom deleter or a small class (connects to M06 and L06).
+- RAII for C resources: owners for the connection and for statements, using `std::unique_ptr` with a custom deleter or a small class (connects to M06 and L16).
 - Linking an external library with CMake: `find_package(SQLite3)` or `pkg-config`, the system package (`libsqlite3-dev`), and making the dependency optional (`option()`, conditional targets).
 - Keeping persistence outside the core: the analyzer produces a summary value; a separate component stores it.
 
@@ -45,7 +45,7 @@ detection settings and the alert result).
   LogGuard builds without SQLite.
 
 ## Scope Boundaries
-- No HTTP (M20, M25), no ORM, no migrations framework, no other database engines.
+- No HTTP (M23, M24), no ORM, no migrations framework, no other database engines.
 - No raw log storage.
 - The portable core (parser, analyzer) must not include SQLite headers or link SQLite.
 
@@ -68,7 +68,7 @@ in the VM.
 - The repository interface: a concrete class vs. an abstract interface. Introduce an interface only if a real
   second implementation or a test double needs it.
 - How the optional dependency is isolated in CMake. If it establishes the pattern for optional integrations,
-  record it in ADR 0006 together with M20.
+  record it in ADR 0006 together with M23.
 
 ## Estimated Effort
 - Learning: 3–4 hours

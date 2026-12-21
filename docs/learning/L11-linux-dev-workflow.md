@@ -1,4 +1,4 @@
-# L01 — Linux Development Workflow
+# L11 — Linux Development Workflow
 
 ## Status
 Not started
@@ -55,7 +55,7 @@ The application itself doesn't change.
 
 ## Scope Boundaries
 - No changes to source code, tests or CMake files.
-- No build scripts yet (L02), no compiler comparison (L03), no POSIX code (L05).
+- No build scripts yet (L12), no compiler comparison (L13), no POSIX code (L15).
 - No reinstallation of Ubuntu and no new VM.
 
 ## Acceptance Criteria

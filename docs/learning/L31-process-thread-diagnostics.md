@@ -1,4 +1,4 @@
-# L12 — Process and Thread Diagnostics
+# L31 — Process and Thread Diagnostics
 
 ## Status
 Not started
@@ -13,11 +13,11 @@ Cycle 4 — Linux Processes and Concurrency
 Engineering Tooling (T)
 
 ## Prerequisites
-L07, L10, M13
+L17, L29, M19
 
 ## Objective
 Observe the concurrent LogGuard from the outside: its threads, their states, CPU and memory use, and where it
-blocks. The result is a set of reproducible observations that explain the M13 timing results and help diagnose a
+blocks. The result is a set of reproducible observations that explain the M19 timing results and help diagnose a
 hang without a debugger.
 
 ## Learning Topics
@@ -61,7 +61,7 @@ Re-run the recorded commands from the report and check that the observations rep
 variation.
 
 ## Engineering Decisions
-- None required. If the observations suggest changing the M13 queue capacity default, record that in the M13 ADR
+- None required. If the observations suggest changing the M19 queue capacity default, record that in the M19 ADR
   as a superseding note or a new ADR.
 
 ## Estimated Effort

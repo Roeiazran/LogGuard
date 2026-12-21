@@ -1,4 +1,4 @@
-# M12 — Multithreading Fundamentals
+# M18 — Multithreading Fundamentals
 
 ## Status
 Not started
@@ -13,10 +13,10 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Practical Exercise (E)
 
 ## Prerequisites
-M06, M07, L02
+M06, M07, L12
 
 ## Objective
-Learn to run work on several threads safely before changing LogGuard's pipeline in M13. The exercise processes two
+Learn to run work on several threads safely before changing LogGuard's pipeline in M19. The exercise processes two
 independent log inputs concurrently and merges the results, so a correct answer is easy to check against the
 sequential analyzer.
 
@@ -38,8 +38,8 @@ sequential analyzer.
 - Thread-safe ownership: who owns each object, and making sure no thread outlives the data it references.
 
 ### During Implementation
-- Nondeterminism: why one successful run proves little; using the L02 repeat script.
-- Observing threads with `ps -L` or `top -H` in the VM (L12 goes deeper).
+- Nondeterminism: why one successful run proves little; using the L12 repeat script.
+- Observing threads with `ps -L` or `top -H` in the VM (L31 goes deeper).
 
 ## Practical Task
 In `exercises/`, write a program that:
@@ -51,8 +51,8 @@ Add a second, small part that uses a shared counter: first without synchronizati
 with a mutex. Then reproduce a two-mutex deadlock and fix it with consistent ordering or `std::scoped_lock`.
 
 ## Scope Boundaries
-- No changes to the production pipeline (M13 does that).
-- No condition variables (M13), atomics (M22) or pthreads (L10).
+- No changes to the production pipeline (M19 does that).
+- No condition variables (M19), atomics (M20) or pthreads (L29).
 - The racy version stays in the exercise only, clearly marked.
 
 ## Acceptance Criteria
@@ -64,7 +64,7 @@ with a mutex. Then reproduce a two-mutex deadlock and fix it with consistent ord
 - [ ] The CLI and all existing tests still pass.
 
 ## Validation
-Run the exercise through the L02 repeat script with `timeout`, in Debug and Release, in the VM and on macOS.
+Run the exercise through the L12 repeat script with `timeout`, in Debug and Release, in the VM and on macOS.
 
 ## Engineering Decisions
 - Per-thread results merged after joining vs. a shared, locked result. Explain the choice in a comment; no ADR.

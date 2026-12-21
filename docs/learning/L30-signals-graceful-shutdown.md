@@ -1,4 +1,4 @@
-# L11 — Signals and Graceful Shutdown
+# L30 — Signals and Graceful Shutdown
 
 ## Status
 Not started
@@ -13,12 +13,12 @@ Cycle 4 — Linux Processes and Concurrency
 Project Feature (P)
 
 ## Prerequisites
-L09, M13
+L28, M19
 
 ## Objective
 Make the Linux application stop cleanly when it is interrupted during active input, for example `Ctrl+C` on a
 long pipe. It finishes the work already accepted, prints the final report, releases every resource and exits with
-a documented code. This applies to the sequential path and to the M13 concurrent path.
+a documented code. This applies to the sequential path and to the M19 concurrent path.
 
 ## Learning Topics
 
@@ -40,7 +40,7 @@ a documented code. This applies to the sequential path and to the M13 concurrent
 
 ## Practical Task
 Add graceful shutdown on `SIGINT` and `SIGTERM` to the Linux application, for standard-input and file analysis and
-for the M13 concurrent path. Handle `SIGPIPE` deliberately. Add automated shutdown tests.
+for the M19 concurrent path. Handle `SIGPIPE` deliberately. Add automated shutdown tests.
 
 ## Scope Boundaries
 - No live monitoring, `inotify` or timers (V2).
@@ -62,7 +62,7 @@ trace=signal,read,close` once to confirm the sequence.
 
 ## Engineering Decisions
 - How the handler communicates with the main loop (flag, self-pipe or `signalfd`), and which thread handles
-  signals. Record the choice in the README or code comments; write an ADR only if it changes the M13 threading
+  signals. Record the choice in the README or code comments; write an ADR only if it changes the M19 threading
   design recorded in ADR 0005.
 
 ## Estimated Effort

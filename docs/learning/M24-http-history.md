@@ -1,4 +1,4 @@
-# M25 — HTTP Analysis History
+# M24 — HTTP Analysis History
 
 ## Status
 Not started
@@ -13,7 +13,7 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Project Feature (P)
 
 ## Prerequisites
-M12, M20, M24
+M18, M23, M22
 
 ## Objective
 Connect the two optional integrations: every completed analysis through the HTTP API is stored in SQLite, and a

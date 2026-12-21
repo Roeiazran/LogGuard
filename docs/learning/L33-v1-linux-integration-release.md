@@ -1,4 +1,4 @@
-# L14 — V1 Linux Integration and Release
+# L33 — V1 Linux Integration and Release
 
 ## Status
 Not started
@@ -13,7 +13,7 @@ Cycle 4 — Linux Processes and Concurrency
 Engineering Tooling (T)
 
 ## Prerequisites
-L11, L12, L13, M14, M25
+L30, L31, L32, M25, M24
 
 ## Objective
 Prove that V1 works as a whole: both application variants, every input path, the optional integrations, and the
@@ -64,7 +64,7 @@ Fix regressions with tests. Prepare release notes for a future V1 release.
 - [ ] Release notes and a known-issues list are drafted; no release is published.
 
 ## Validation
-Follow the README and the demonstration procedure from a fresh clone on macOS and in the VM. Run the L02 scripts
+Follow the README and the demonstration procedure from a fresh clone on macOS and in the VM. Run the L12 scripts
 for every configuration, and check the latest CI run.
 
 ## Engineering Decisions

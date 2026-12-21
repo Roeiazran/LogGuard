@@ -1,4 +1,4 @@
-# L03 — GCC, Clang and Compilation
+# L13 — GCC, Clang and Compilation
 
 ## Status
 Not started
@@ -13,7 +13,7 @@ Cycle 2 — Linux Foundations
 Engineering Tooling (T)
 
 ## Prerequisites
-L02
+L12
 
 ## Objective
 Understand what the compiler driver does between `.cpp` and the executable, and make LogGuard build cleanly with
@@ -48,20 +48,20 @@ CI) rely on a warning-clean build.
 5. Document the compiler differences you observed: warnings, error messages, build time or binary size.
 
 ## Scope Boundaries
-- No static/shared library changes (L04), no sanitizers (L13).
+- No static/shared library changes (L14), no sanitizers (L32).
 - Warning fixes must not change behavior; the end-to-end test must pass unchanged.
 - Don't add global flags that would also apply to external code introduced later.
 
 ## Acceptance Criteria
 - [ ] LogGuard builds with GCC and Clang (in the VM) and AppleClang (on macOS), in Debug and Release, and all tests pass in every configuration.
 - [ ] The project's targets build with the chosen warning set and zero warnings under each compiler, or each remaining warning is suppressed narrowly with a comment explaining why.
-- [ ] A CMake option enables warnings-as-errors; it is off by default, and the L02 build script can enable it.
+- [ ] A CMake option enables warnings-as-errors; it is off by default, and the L12 build script can enable it.
 - [ ] The compiler is selected through `CC`/`CXX` (or the CMake variable) in a new build directory, and the README records how.
 - [ ] The README records the compiler versions (from command output) and at least three observed differences between the compilers.
 - [ ] The outputs of `-E`, `-S` and `-c` for one source file were inspected, and short notes say what each contains.
 
 ## Validation
-Run the L02 script once per compiler with warnings-as-errors enabled. Re-run the end-to-end test. Show that a
+Run the L12 script once per compiler with warnings-as-errors enabled. Re-run the end-to-end test. Show that a
 stale build directory keeps its old compiler, and that a new directory picks up the new one.
 
 ## Engineering Decisions

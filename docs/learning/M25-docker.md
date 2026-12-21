@@ -1,4 +1,4 @@
-# M14 — Docker
+# M25 — Docker
 
 ## Status
 Not started
@@ -13,11 +13,11 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Engineering Tooling (T)
 
 ## Prerequisites
-L01, L02
+L11, L12
 
 ## Objective
 Provide a reproducible Linux build of LogGuard in a container, so anyone with Docker gets the same toolchain and
-the same results. It also prepares the ground for CI (M15), which runs on Linux.
+the same results. It also prepares the ground for CI (M26), which runs on Linux.
 
 ## Learning Topics
 

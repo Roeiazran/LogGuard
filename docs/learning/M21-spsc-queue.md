@@ -1,4 +1,4 @@
-# M23 — Lock-Free SPSC Queue
+# M21 — Lock-Free SPSC Queue
 
 ## Status
 Not started
@@ -13,12 +13,12 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Practical Exercise (E)
 
 ## Prerequisites
-M22
+M20
 
 ## Objective
-Apply M22 to a real data structure: a bounded single-producer/single-consumer ring buffer synchronized only with
+Apply M20 to a real data structure: a bounded single-producer/single-consumer ring buffer synchronized only with
 atomic indices. It has the same shape as LogGuard's reader-to-analyzer pipeline, so it is directly comparable
-with the M13 mutex-based queue. Production integration is deferred to V3.
+with the M19 mutex-based queue. Production integration is deferred to V3.
 
 ## Learning Topics
 
@@ -40,7 +40,7 @@ with the M13 mutex-based queue. Production integration is deferred to V3.
 ## Practical Task
 In `exercises/`, implement a bounded SPSC ring buffer for simple values, with fixed storage and no dynamic
 allocation in push or pop. Test it, stress it with one producer and one consumer, and compare it with a
-mutex-based equivalent (the M13 queue or a minimal one) using a small self-contained timing harness.
+mutex-based equivalent (the M19 queue or a minimal one) using a small self-contained timing harness.
 
 ## Scope Boundaries
 - No integration into the production pipeline (V3).

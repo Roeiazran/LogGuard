@@ -1,4 +1,4 @@
-# M20 — HTTP API
+# M23 — HTTP API
 
 ## Status
 Not started
@@ -13,7 +13,7 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Project Feature (P)
 
 ## Prerequisites
-M10, L04
+M10, L14
 
 ## Objective
 Expose the existing V1 analysis engine through an optional local HTTP API, so other programs can submit log text
@@ -28,7 +28,7 @@ only the V1 detection rule (the ERROR threshold), not the V2 rules.
 - Choosing a small C++ HTTP server library (header-only vs. compiled, threading model, license); integrating it with CMake as an optional dependency (`FetchContent` or a system package).
 - Separating transport from business logic: handlers translate HTTP to calls into the analyzer and back; no parsing or counting in handlers.
 - Untrusted input: request body size limits, validating JSON fields, rejecting server file paths, binding to `127.0.0.1` by default.
-- The server's threading model: whether handlers run concurrently, and what that means for shared state (connects to M12 and M13).
+- The server's threading model: whether handlers run concurrently, and what that means for shared state (connects to M18 and M19).
 - Integration testing: starting the server on a free port, sending requests from a test, and shutting the server down cleanly.
 
 ### During Implementation
@@ -44,7 +44,7 @@ Create an optional local HTTP server, built only when its option is enabled, wit
 - integration tests.
 
 ## Scope Boundaries
-- No persistence (M25), no authentication, no frontend, no public deployment.
+- No persistence (M24), no authentication, no frontend, no public deployment.
 - No V2 detection rules; reuse the V1 analyzer as it is.
 - The portable core must not depend on the HTTP or JSON libraries.
 

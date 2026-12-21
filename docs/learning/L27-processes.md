@@ -1,4 +1,4 @@
-# L08 — Processes
+# L27 — Processes
 
 ## Status
 Not started
@@ -13,11 +13,11 @@ Cycle 4 — Linux Processes and Concurrency
 Practical Exercise (E)
 
 ## Prerequisites
-L06
+L16
 
 ## Objective
 Learn how Linux creates, runs and cleans up processes by building a small launcher that runs LogGuard as a child
-process and reports how it finished. Exit statuses are part of LogGuard's contract (§1), and pipes (L09) build
+process and reports how it finished. Exit statuses are part of LogGuard's contract (§1), and pipes (L28) build
 directly on this milestone.
 
 ## Learning Topics
@@ -33,7 +33,7 @@ directly on this milestone.
 - Why the child must call `_exit` (not `exit` or return) when `exec` fails.
 - `waitpid`: blocking vs. `WNOHANG`, and the status macros `WIFEXITED`, `WEXITSTATUS`, `WIFSIGNALED`, `WTERMSIG`.
 - Zombies and orphans; reparenting to `init` or a subreaper.
-- Descriptor inheritance: why `O_CLOEXEC` from L06 matters, and checking a child's descriptors in `/proc/<pid>/fd`.
+- Descriptor inheritance: why `O_CLOEXEC` from L16 matters, and checking a child's descriptors in `/proc/<pid>/fd`.
 - `posix_spawn` as an alternative, at a conceptual level.
 - Process inspection: `ps -ef --forest`, `ps -o pid,ppid,stat,cmd`.
 
@@ -44,10 +44,10 @@ directly on this milestone.
 ## Practical Task
 In `exercises/`, write a small launcher that starts LogGuard (or any command) as a child process with given
 arguments, waits for it, and reports whether it exited normally (with its exit code) or was killed by a signal.
-Use the L06 descriptor owner where the launcher opens descriptors.
+Use the L16 descriptor owner where the launcher opens descriptors.
 
 ## Scope Boundaries
-- No pipes or output capture (L09), no signal handling in LogGuard (L11).
+- No pipes or output capture (L28), no signal handling in LogGuard (L30).
 - No changes to the production application.
 
 ## Acceptance Criteria

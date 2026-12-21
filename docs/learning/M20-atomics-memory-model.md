@@ -1,4 +1,4 @@
-# M22 — Atomics and Memory Model
+# M20 — Atomics and Memory Model
 
 ## Status
 Not started
@@ -13,11 +13,11 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Practical Exercise (E)
 
 ## Prerequisites
-M12, M13
+M18, M19
 
 ## Objective
 Understand what a mutex guarantees and what an atomic guarantees, through exercises whose results prove or
-disprove the reasoning. This is the direct preparation for the lock-free SPSC queue in M23.
+disprove the reasoning. This is the direct preparation for the lock-free SPSC queue in M21.
 
 ## Learning Topics
 
@@ -49,8 +49,8 @@ In `exercises/`, write small exercises:
    flag and reads the data.
 
 ## Scope Boundaries
-- Don't modify the production queue from M13.
-- No lock-free data structure yet (M23).
+- Don't modify the production queue from M19.
+- No lock-free data structure yet (M21).
 - No performance claims; timing is not the goal here.
 
 ## Acceptance Criteria

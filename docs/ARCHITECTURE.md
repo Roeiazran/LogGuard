@@ -1,6 +1,6 @@
 # LogGuard — C++ and Linux Systems Project
 
-**Current version:** V1 — Foundations & Linux Integration (Cycle 1 done in v0.1.0; L01 is next)
+**Current version:** V1 — Foundations & Linux Integration (Cycle 1 done in v0.1.0; L11 is next)
 **Roadmap:** V1–V6 overview, with a detailed plan for V1 only. Replaces the original 27-milestone plan (M01–M27).
 **Language:** C++20, used consistently.
 **Product:** A log analysis, monitoring and anomaly-detection tool. It starts as a portable command-line analyzer (implemented, v0.1.0), gains a Linux-specific application that reuses the same core, and later grows into a live Linux monitor, a high-performance and embedded-capable system, and eventually a distributed, intelligent monitoring platform.
@@ -87,14 +87,14 @@ LogGuard
 - The parser, analyzer and detection logic exist once; readers and front ends feed them.
 - Platform-specific and optional dependencies are isolated behind CMake options or platform checks.
 - Interfaces are introduced only for real use cases (a second implementation or a test double), not in advance.
-- The existing structure is kept where it already satisfies these rules; there is no repository-wide refactoring in advance. The first real extraction is expected in L05/L06, when the POSIX reader needs the reading loop that lives in `src/cli.cpp` today.
+- The existing structure is kept where it already satisfies these rules; there is no repository-wide refactoring in advance. The first real extraction is expected in L15/L16, when the POSIX reader needs the reading loop that lives in `src/cli.cpp` today.
 - The §1 CLI contract of the portable application stays unchanged.
 
 **Contracts for the Linux application in V1.**
-- **Ownership:** one move-only RAII owner per descriptor, opened with `O_CLOEXEC` (L06).
-- **Errors:** malformed records are counted, never fatal; open and read failures are fatal with the `errno` text (L05).
-- **Concurrency:** the optional concurrent path uses one producer, one consumer and a bounded queue; every thread is joined (M13).
-- **Shutdown:** on `SIGINT`/`SIGTERM`, stop reading, drain accepted work, report, release resources, exit with a documented code (L11).
+- **Ownership:** one move-only RAII owner per descriptor, opened with `O_CLOEXEC` (L16).
+- **Errors:** malformed records are counted, never fatal; open and read failures are fatal with the `errno` text (L15).
+- **Concurrency:** the optional concurrent path uses one producer, one consumer and a bounded queue; every thread is joined (M19).
+- **Shutdown:** on `SIGINT`/`SIGTERM`, stop reading, drain accepted work, report, release resources, exit with a documented code (L30).
 
 ## 3. Milestones — learning and implementation
 
@@ -257,7 +257,7 @@ V1–V3 are the primary professional learning objectives. V4–V6 are future ext
 
 | Version | Focus | Status |
 | --- | --- | --- |
-| **V1 — Foundations & Linux Integration** | Portable C++ foundations (done), Linux development and POSIX I/O, concurrency, optional HTTP and SQLite, Docker, CI, processes, pipes, signals, diagnostics | Current: Cycle 1 done (v0.1.0); L01 is next |
+| **V1 — Foundations & Linux Integration** | Portable C++ foundations (done), Linux development and POSIX I/O, concurrency, optional HTTP and SQLite, Docker, CI, processes, pipes, signals, diagnostics | Current: Cycle 1 done (v0.1.0); L11 is next |
 | **V2 — Advanced C++ & Linux Systems Programming** | Live monitoring application | Future |
 | **V3 — High-Performance & Embedded Linux Systems** | Performance engineering and resource-constrained deployment | Future |
 | **V4 — Distributed Systems** | Distributed log collection and analysis | Future |
@@ -271,7 +271,7 @@ V1–V3 are the primary professional learning objectives. V4–V6 are future ext
 - *Product capabilities:* live log monitoring, multiple detection rules, advanced analysis, thread-pool processing, TCP log ingestion, multiple simultaneous clients, Linux service operation.
 
 **V3 — High-Performance & Embedded Linux Systems.**
-- *High-performance C++:* benchmarking, memory layout and alignment, cache locality, false sharing, allocation analysis, memory pools and PMR, zero-copy processing, lock-free integration experiments (including integrating the M23 queue), measured optimization, performance regression testing.
+- *High-performance C++:* benchmarking, memory layout and alignment, cache locality, false sharing, allocation analysis, memory pools and PMR, zero-copy processing, lock-free integration experiments (including integrating the M21 queue), measured optimization, performance regression testing.
 - *Advanced Linux:* advanced GDB and core dumps, profiling with `perf`, virtual memory, page faults, `mmap`, shared memory, semaphores, CPU affinity, resource limits, service recovery.
 - *Embedded-oriented C++:* fixed-size buffers, bounded memory, bitwise operations, binary log formats, endianness, serialization, error handling without exceptions, C/C++ interoperability, hardware abstraction principles, resource-constrained operation.
 - *Embedded Linux:* cross-compilation, toolchains and sysroots, QEMU, root filesystems, Buildroot, the boot process, serial communication, remote debugging with `gdbserver`, embedded deployment.
@@ -286,18 +286,18 @@ V1–V3 are the primary professional learning objectives. V4–V6 are future ext
 
 ### 7.1 Cycles and execution order
 
-V1 has four learning cycles. **The execution order below is binding**; it follows the dependencies in §7.4. Existing IDs are kept: `Mxx` for the original V1 milestones and `Lxx` for the Linux milestones.
+V1 has four learning cycles. **The execution order below is binding**; it follows the dependencies in §7.4. IDs share one number in execution order (01–33); the letter shows the track: `M` for C++ milestones and `L` for Linux milestones. M01–M10 keep their numbers; the other original IDs were renumbered (§7.3).
 
 | Cycle | Name | Milestones |
 | --- | --- | --- |
 | 1 | C++ Foundations | M00 (planning), M01–M10 — **done** |
-| 2 | Linux Foundations | L01 → L02 → L03 → L04 → L05 → L06 → L07 |
-| 3 | C++ Concurrency and Application Foundations | M12 → M13 → M22 → M23 → M24 → M20 → M25 → M14 → M15 |
-| 4 | Linux Processes and Concurrency | L08 → L09 → L10 → L11 → L12 → L13 → L14 |
+| 2 | Linux Foundations | L11 → L12 → L13 → L14 → L15 → L16 → L17 |
+| 3 | C++ Concurrency and Application Foundations | M18 → M19 → M20 → M21 → M22 → M23 → M24 → M25 → M26 |
+| 4 | Linux Processes and Concurrency | L27 → L28 → L29 → L30 → L31 → L32 → L33 |
 
 M00 is the project planning represented by this document and the ADR convention; it has no learning file and no implementation.
 
-**Adjustments to the recommended Cycle 3 order.** None to the sequence. Two prerequisites changed because their original targets left V1: M24 depended on M19 (external library linking, now V5) and depends on L04 instead; M20 also depends on L04 for linking its libraries. M14 now depends on L01/L02 (originally M11), and M15 depends on L06 so that CI can build the Linux application.
+**Adjustments to the recommended Cycle 3 order.** None to the sequence. Two prerequisites changed because their original targets left V1: M22 (SQLite) depended on the original M19 (ONNX Runtime, external library linking, now V5) and depends on L14 instead; M23 (HTTP API) also depends on L14 for linking its libraries. M25 (Docker) depends on L11/L12 instead of the original M11, and M26 (CI/CD) depends on L16 so that CI can build the Linux application.
 
 ### 7.2 Milestone index and progress
 
@@ -315,50 +315,54 @@ Progress is tracked here and in each file's `Status` section (`Not started`, `In
 | 8 | M08 | [Error handling and usable CLI](learning/M08-error-handling-cli.md) | 1 | — | M07 | — | Done |
 | 9 | M09 | [Interfaces, polymorphism and templates (fundamentals)](learning/M09-polymorphism-templates.md) | 1 | — | M05, M06 | — | Done |
 | 10 | M10 | [Testing, documentation and first release](learning/M10-testing-docs-release.md) | 1 | — | M04–M09 | — | Done |
-| 11 | L01 | [Linux Development Workflow](learning/L01-linux-dev-workflow.md) | 2 | T | M10 | 1–2 / 1–2 / 1 | Not started |
-| 12 | L02 | [Bash and Build Automation](learning/L02-bash-build-automation.md) | 2 | T | L01 | 2–3 / 2–3 / 1 | Not started |
-| 13 | L03 | [GCC, Clang and Compilation](learning/L03-gcc-clang-compilation.md) | 2 | T | L02 | 2–3 / 2–3 / 1–2 | Not started |
-| 14 | L04 | [ELF and Linking](learning/L04-elf-linking.md) | 2 | E | L03 | 3–4 / 2–4 / 1–2 | Not started |
-| 15 | L05 | [POSIX File I/O](learning/L05-posix-file-io.md) | 2 | P | L03, M03, M08 | 3–4 / 4–6 / 2–3 | Not started |
-| 16 | L06 | [RAII File Descriptor Management](learning/L06-raii-file-descriptors.md) | 2 | P | L05, M06 | 3–4 / 3–5 / 2–3 | Not started |
-| 17 | L07 | [Linux Debugging Fundamentals](learning/L07-linux-debugging.md) | 2 | T | L06 | 3–4 / 3–5 / 1–2 | Not started |
-| 18 | M12 | [Multithreading Fundamentals](learning/M12-multithreading.md) | 3 | E | M06, M07, L02 | 3–5 / 3–4 / 1–2 | Not started |
-| 19 | M13 | [Concurrent Log Analysis](learning/M13-concurrent-analysis.md) | 3 | P | M12 | 3–5 / 6–9 / 2–3 | Not started |
-| 20 | M22 | [Atomics and Memory Model](learning/M22-atomics-memory-model.md) | 3 | E | M12, M13 | 4–6 / 3–4 / 1–2 | Not started |
-| 21 | M23 | [Lock-Free SPSC Queue](learning/M23-spsc-queue.md) | 3 | E | M22 | 3–5 / 4–6 / 2–3 | Not started |
-| 22 | M24 | [SQLite Persistence](learning/M24-sqlite-persistence.md) | 3 | P | M10, L04 | 3–4 / 4–6 / 2–3 | Not started |
-| 23 | M20 | [HTTP API](learning/M20-http-api.md) | 3 | P | M10, L04 | 3–5 / 5–8 / 2–3 | Not started |
-| 24 | M25 | [HTTP Analysis History](learning/M25-http-history.md) | 3 | P | M12, M20, M24 | 2–4 / 4–6 / 2–3 | Not started |
-| 25 | M14 | [Docker](learning/M14-docker.md) | 3 | T | L01, L02 | 2–3 / 2–4 / 1–2 | Not started |
-| 26 | M15 | [CI/CD](learning/M15-ci-cd.md) | 3 | T | L02, L03, L06 | 2–3 / 3–5 / 1–2 | Not started |
-| 27 | L08 | [Processes](learning/L08-processes.md) | 4 | E | L06 | 2–4 / 2–4 / 1–2 | Not started |
-| 28 | L09 | [Pipes and Redirection](learning/L09-pipes-redirection.md) | 4 | P | L05, L06, L08 | 2–3 / 3–5 / 2–3 | Not started |
-| 29 | L10 | [POSIX Threads](learning/L10-posix-threads.md) | 4 | E | M12, M13 | 2–4 / 2–4 / 1–2 | Not started |
-| 30 | L11 | [Signals and Graceful Shutdown](learning/L11-signals-graceful-shutdown.md) | 4 | P | L09, M13 | 3–5 / 4–6 / 2–3 | Not started |
-| 31 | L12 | [Process and Thread Diagnostics](learning/L12-process-thread-diagnostics.md) | 4 | T | L07, L10, M13 | 2–3 / 2–3 / 1–2 | Not started |
-| 32 | L13 | [Sanitizers and Memory Diagnostics](learning/L13-sanitizers-memory-diagnostics.md) | 4 | T | L07, M13, M22, M23, M15 | 3–4 / 3–5 / 2–3 | Not started |
-| 33 | L14 | [V1 Linux Integration and Release](learning/L14-v1-linux-integration-release.md) | 4 | T | L11, L12, L13, M14, M25 | 1–2 / 4–8 / 3–5 | Not started |
+| 11 | L11 | [Linux Development Workflow](learning/L11-linux-dev-workflow.md) | 2 | T | M10 | 1–2 / 1–2 / 1 | Not started |
+| 12 | L12 | [Bash and Build Automation](learning/L12-bash-build-automation.md) | 2 | T | L11 | 2–3 / 2–3 / 1 | Not started |
+| 13 | L13 | [GCC, Clang and Compilation](learning/L13-gcc-clang-compilation.md) | 2 | T | L12 | 2–3 / 2–3 / 1–2 | Not started |
+| 14 | L14 | [ELF and Linking](learning/L14-elf-linking.md) | 2 | E | L13 | 3–4 / 2–4 / 1–2 | Not started |
+| 15 | L15 | [POSIX File I/O](learning/L15-posix-file-io.md) | 2 | P | L13, M03, M08 | 3–4 / 4–6 / 2–3 | Not started |
+| 16 | L16 | [RAII File Descriptor Management](learning/L16-raii-file-descriptors.md) | 2 | P | L15, M06 | 3–4 / 3–5 / 2–3 | Not started |
+| 17 | L17 | [Linux Debugging Fundamentals](learning/L17-linux-debugging.md) | 2 | T | L16 | 3–4 / 3–5 / 1–2 | Not started |
+| 18 | M18 | [Multithreading Fundamentals](learning/M18-multithreading.md) | 3 | E | M06, M07, L12 | 3–5 / 3–4 / 1–2 | Not started |
+| 19 | M19 | [Concurrent Log Analysis](learning/M19-concurrent-analysis.md) | 3 | P | M18 | 3–5 / 6–9 / 2–3 | Not started |
+| 20 | M20 | [Atomics and Memory Model](learning/M20-atomics-memory-model.md) | 3 | E | M18, M19 | 4–6 / 3–4 / 1–2 | Not started |
+| 21 | M21 | [Lock-Free SPSC Queue](learning/M21-spsc-queue.md) | 3 | E | M20 | 3–5 / 4–6 / 2–3 | Not started |
+| 22 | M22 | [SQLite Persistence](learning/M22-sqlite-persistence.md) | 3 | P | M10, L14 | 3–4 / 4–6 / 2–3 | Not started |
+| 23 | M23 | [HTTP API](learning/M23-http-api.md) | 3 | P | M10, L14 | 3–5 / 5–8 / 2–3 | Not started |
+| 24 | M24 | [HTTP Analysis History](learning/M24-http-history.md) | 3 | P | M18, M23, M22 | 2–4 / 4–6 / 2–3 | Not started |
+| 25 | M25 | [Docker](learning/M25-docker.md) | 3 | T | L11, L12 | 2–3 / 2–4 / 1–2 | Not started |
+| 26 | M26 | [CI/CD](learning/M26-ci-cd.md) | 3 | T | L12, L13, L16 | 2–3 / 3–5 / 1–2 | Not started |
+| 27 | L27 | [Processes](learning/L27-processes.md) | 4 | E | L16 | 2–4 / 2–4 / 1–2 | Not started |
+| 28 | L28 | [Pipes and Redirection](learning/L28-pipes-redirection.md) | 4 | P | L15, L16, L27 | 2–3 / 3–5 / 2–3 | Not started |
+| 29 | L29 | [POSIX Threads](learning/L29-posix-threads.md) | 4 | E | M18, M19 | 2–4 / 2–4 / 1–2 | Not started |
+| 30 | L30 | [Signals and Graceful Shutdown](learning/L30-signals-graceful-shutdown.md) | 4 | P | L28, M19 | 3–5 / 4–6 / 2–3 | Not started |
+| 31 | L31 | [Process and Thread Diagnostics](learning/L31-process-thread-diagnostics.md) | 4 | T | L17, L29, M19 | 2–3 / 2–3 / 1–2 | Not started |
+| 32 | L32 | [Sanitizers and Memory Diagnostics](learning/L32-sanitizers-memory-diagnostics.md) | 4 | T | L17, M19, M20, M21, M26 | 3–4 / 3–5 / 2–3 | Not started |
+| 33 | L33 | [V1 Linux Integration and Release](learning/L33-v1-linux-integration-release.md) | 4 | T | L30, L31, L32, M25, M24 | 1–2 / 4–8 / 3–5 | Not started |
 
-**Counts.** 33 practical development milestones: 10 completed (M01–M10), 9 remaining original V1 milestones (M12, M13, M14, M15, M20, M22, M23, M24, M25) and 14 Linux milestones (L01–L14). M00 is excluded, and M11 is counted only through its replacements (L05, L06). **Remaining: 23** — 8 project features (L05, L06, M13, M24, M20, M25, L09, L11), 6 practical exercises (L04, M12, M22, M23, L08, L10) and 9 engineering tooling milestones (L01, L02, L03, L07, M14, M15, L12, L13, L14).
+**Counts.** 33 practical development milestones: 10 completed (M01–M10), 9 remaining C++ milestones (M18–M26) and 14 Linux milestones (L11–L17, L27–L33). M00 is excluded, and the original M11 is counted only through its replacements (L15, L16). **Remaining: 23** — 8 project features (L15, L16, M19, M22, M23, M24, L28, L30), 6 practical exercises (L14, M18, M20, M21, L27, L29) and 9 engineering tooling milestones (L11, L12, L13, L17, M25, M26, L31, L32, L33).
 
 **Estimated remaining effort.** About 163–261 hours: learning 57–89, implementation 71–115, testing and documentation 35–57. These are rough ranges for planning, not a schedule or a deadline.
 
-**Optional integrations.** M20, M24 and M25 are required V1 milestones, but the features they build are optional components: they are enabled by CMake options, off by default, and the portable core never depends on them.
+**Optional integrations.** M23, M22 and M24 are required V1 milestones, but the features they build are optional components: they are enabled by CMake options, off by default, and the portable core never depends on them.
 
 ### 7.3 Mapping from the original identifiers
 
-| Original | Status in the current plan |
+| Original (v0.1.0 plan) | Current |
 | --- | --- |
-| M00–M10 | Completed and preserved unchanged (Cycle 1) |
-| M11 | Learning objectives incorporated into L05 (POSIX file I/O) and L06 (RAII descriptors); the Linux build is in L01. The original file is in the `v0.1.0` history, not in the active folder |
-| M12–M15 | Retained in V1 (Cycle 3), rewritten in the current format |
+| M00–M10 | Unchanged and completed (Cycle 1) |
+| M11 | Replaced: its objectives are in L15 (POSIX file I/O) and L16 (RAII descriptors); the Linux build is in L11. The file stays in the `v0.1.0` history |
+| M12, M13 | M18, M19 |
+| M22, M23 | M20, M21 |
+| M24 | M22 |
+| M20 | M23 |
+| M25 | M24 |
+| M14, M15 | M25, M26 |
 | M16–M19 | Deferred to V5 |
-| M20 | Retained in V1 (Cycle 3) |
-| M21 | Deferred to V6 |
-| M22–M25 | Retained in V1 (Cycle 3) |
-| M26, M27 | Deferred to V6 |
+| M21, M26, M27 | Deferred to V6 |
 
-Material from the discarded planning revisions (former M28–M51, the V2 day plan) isn't active. It is preserved in local backup branches and was reused where relevant in the L-milestones and in the V2/V3 scope above.
+The left column uses the original numbers. Some of them (M18–M26) are reused with a different meaning in the current plan, so "original M19" means the ONNX milestone, while "M19" alone means Concurrent Log Analysis.
+
+Material from discarded planning revisions was reused where relevant in the L-milestones and in the V2/V3 scope above; the revisions themselves were removed.
 
 ### 7.4 Dependency map
 
@@ -366,29 +370,29 @@ Every prerequisite is a completed milestone or appears earlier in the §7.1 orde
 
 | ID | Prerequisites | Required by |
 | --- | --- | --- |
-| L01 | M10 | L02, M14 |
-| L02 | L01 | L03, M12, M14, M15 |
-| L03 | L02 | L04, L05, M15 |
-| L04 | L03 | M24, M20 |
-| L05 | L03, M03, M08 | L06, L09 |
-| L06 | L05, M06 | L07, M15, L08, L09 |
-| L07 | L06 | L12, L13 |
-| M12 | M06, M07, L02 | M13, M22, M25, L10 |
-| M13 | M12 | M22, L10, L11, L12, L13 |
-| M22 | M12, M13 | M23, L13 |
-| M23 | M22 | L13 |
-| M24 | M10, L04 | M25 |
-| M20 | M10, L04 | M25 |
-| M25 | M12, M20, M24 | L14 |
-| M14 | L01, L02 | L14 |
-| M15 | L02, L03, L06 | L13 |
-| L08 | L06 | L09 |
-| L09 | L05, L06, L08 | L11 |
-| L10 | M12, M13 | L12 |
-| L11 | L09, M13 | L14 |
-| L12 | L07, L10, M13 | L14 |
-| L13 | L07, M13, M22, M23, M15 | L14 |
-| L14 | L11, L12, L13, M14, M25 | — |
+| L11 | M10 | L12, M25 |
+| L12 | L11 | L13, M18, M25, M26 |
+| L13 | L12 | L14, L15, M26 |
+| L14 | L13 | M22, M23 |
+| L15 | L13, M03, M08 | L16, L28 |
+| L16 | L15, M06 | L17, M26, L27, L28 |
+| L17 | L16 | L31, L32 |
+| M18 | M06, M07, L12 | M19, M20, M24, L29 |
+| M19 | M18 | M20, L29, L30, L31, L32 |
+| M20 | M18, M19 | M21, L32 |
+| M21 | M20 | L32 |
+| M22 | M10, L14 | M24 |
+| M23 | M10, L14 | M24 |
+| M24 | M18, M23, M22 | L33 |
+| M25 | L11, L12 | L33 |
+| M26 | L12, L13, L16 | L32 |
+| L27 | L16 | L28 |
+| L28 | L15, L16, L27 | L30 |
+| L29 | M18, M19 | L31 |
+| L30 | L28, M19 | L33 |
+| L31 | L17, L29, M19 | L33 |
+| L32 | L17, M19, M20, M21, M26 | L33 |
+| L33 | L30, L31, L32, M25, M24 | — |
 
 ```mermaid
 flowchart LR
@@ -396,79 +400,79 @@ flowchart LR
     M10
   end
   subgraph C2["Cycle 2 — Linux Foundations"]
-    L01
-    L02
-    L03
-    L04
-    L05
-    L06
-    L07
-  end
-  subgraph C3["Cycle 3 — C++ Concurrency and Application Foundations"]
-    M12
-    M13
-    M22
-    M23
-    M24
-    M20
-    M25
-    M14
-    M15
-  end
-  subgraph C4["Cycle 4 — Linux Processes and Concurrency"]
-    L08
-    L09
-    L10
     L11
     L12
     L13
     L14
+    L15
+    L16
+    L17
   end
-  M10 --> L01
-  L01 --> L02
-  L02 --> L03
-  L03 --> L04
-  L03 --> L05
-  L05 --> L06
-  L06 --> L07
-  L02 --> M12
-  M12 --> M13
-  M12 --> M22
-  M13 --> M22
-  M22 --> M23
-  M10 --> M24
-  L04 --> M24
-  M10 --> M20
-  L04 --> M20
-  M12 --> M25
-  M20 --> M25
-  M24 --> M25
-  L01 --> M14
-  L02 --> M14
-  L02 --> M15
-  L03 --> M15
-  L06 --> M15
-  L06 --> L08
-  L05 --> L09
-  L06 --> L09
-  L08 --> L09
-  M12 --> L10
-  M13 --> L10
-  L09 --> L11
-  M13 --> L11
-  L07 --> L12
-  L10 --> L12
-  M13 --> L12
-  L07 --> L13
-  M13 --> L13
-  M22 --> L13
-  M23 --> L13
-  M15 --> L13
-  L11 --> L14
-  L12 --> L14
+  subgraph C3["Cycle 3 — C++ Concurrency and Application Foundations"]
+    M18
+    M19
+    M20
+    M21
+    M22
+    M23
+    M24
+    M25
+    M26
+  end
+  subgraph C4["Cycle 4 — Linux Processes and Concurrency"]
+    L27
+    L28
+    L29
+    L30
+    L31
+    L32
+    L33
+  end
+  M10 --> L11
+  L11 --> L12
+  L12 --> L13
   L13 --> L14
-  M14 --> L14
-  M25 --> L14
+  L13 --> L15
+  L15 --> L16
+  L16 --> L17
+  L12 --> M18
+  M18 --> M19
+  M18 --> M20
+  M19 --> M20
+  M20 --> M21
+  M10 --> M22
+  L14 --> M22
+  M10 --> M23
+  L14 --> M23
+  M18 --> M24
+  M23 --> M24
+  M22 --> M24
+  L11 --> M25
+  L12 --> M25
+  L12 --> M26
+  L13 --> M26
+  L16 --> M26
+  L16 --> L27
+  L15 --> L28
+  L16 --> L28
+  L27 --> L28
+  M18 --> L29
+  M19 --> L29
+  L28 --> L30
+  M19 --> L30
+  L17 --> L31
+  L29 --> L31
+  M19 --> L31
+  L17 --> L32
+  M19 --> L32
+  M20 --> L32
+  M21 --> L32
+  M26 --> L32
+  L30 --> L33
+  L31 --> L33
+  L32 --> L33
+  M25 --> L33
+  M24 --> L33
 ```
 
 Prerequisites on other completed milestones (M03, M06, M07, M08) appear in the table but are omitted from the diagram.
@@ -476,22 +480,22 @@ Prerequisites on other completed milestones (M03, M06, M07, M08) appear in the t
 ### 7.5 Engineering decision records
 
 Lightweight ADRs in `docs/adr/NNNN-short-title.md` (Status, Context, Alternatives considered, Decision and reasoning, Consequences and trade-offs, Supporting measurements where applicable), written in the milestone where the decision is made, from the developer's own decision and rationale. A replaced decision gets a new ADR that supersedes the old one. Existing: 0001–0003. Required in V1:
-- **0004 (L06):** stream-based vs. POSIX-based file I/O.
-- **0005 (M13):** sequential vs. concurrent processing.
-- **0006 (M20):** HTTP/JSON library choice and the isolation of optional integrations.
+- **0004 (L16):** stream-based vs. POSIX-based file I/O.
+- **0005 (M19):** sequential vs. concurrent processing.
+- **0006 (M23):** HTTP/JSON library choice and the isolation of optional integrations.
 
 Other milestones record smaller decisions in the README or in code comments.
 
 ### 7.6 Definition of V1 completion
 
 V1 is complete when:
-- all 33 practical milestones (M01–M10, the 9 remaining original milestones and L01–L14) are `Done`, with their acceptance criteria verified;
+- all 33 practical milestones (M01–M10, M18–M26, L11–L17 and L27–L33) are `Done`, with their acceptance criteria verified;
 - the portable application builds and passes its tests on macOS and Linux, and the Linux application builds and passes its tests on Ubuntu, in Debug and Release;
 - the sanitizer configurations are clean and CI is green;
 - the optional HTTP and SQLite integrations pass their tests when enabled, and the project builds without them;
 - the §1 contract is unchanged, and the v0.1.0 end-to-end test passes unchanged;
 - ADRs 0004–0006 exist, and the README and this document match the implementation;
-- L14's validation report and demonstration procedure exist.
+- L33's validation report and demonstration procedure exist.
 
 The developer decides whether and when to tag and publish a V1 release.
 
@@ -500,55 +504,55 @@ The developer decides whether and when to tag and publish a V1 release.
 - `README.md`: description, build, test and run instructions, and a short roadmap.
 - `docs/ARCHITECTURE.md` (this document): the single source of truth for scope, architecture, the version roadmap, the V1 plan and progress.
 - `docs/learning/`: one file per active V1 milestone (`MNN-*.md`, `LNN-*.md`). M01–M10 keep their original format; the remaining V1 files use the current format (Status, Version, Learning Cycle, Deliverable Type, Prerequisites, Objective, Learning Topics, Practical Task, Scope Boundaries, Acceptance Criteria, Validation, Engineering Decisions, Estimated Effort, Learning Resources, Personal Notes).
-- `docs/learning/` contains only V1 learning files, with no subfolders. Replaced (M11) and deferred (M16–M19, M21, M26, M27) files are not kept there; they remain in the Git history at `v0.1.0`. Detailed files for V2–V6 are written only when those versions are planned.
+- `docs/learning/` contains only V1 learning files, with no subfolders. Replaced (original M11) and deferred (original M16–M19, M21, M26, M27) files are not kept there; they remain in the Git history at `v0.1.0`. Detailed files for V2–V6 are written only when those versions are planned.
 - `docs/adr/`: engineering decision records (§7.5).
-- Repository layout grows only when a milestone needs it: `scripts/` (L02), Linux-only sources (L05/L06), `exercises/` subfolders as needed, Docker files (M14), `.github/workflows/` (M15).
+- Repository layout grows only when a milestone needs it: `scripts/` (L12), Linux-only sources (L15/L16), `exercises/` subfolders as needed, Docker files (M25), `.github/workflows/` (M26).
 
 Never fabricate notes, progress or completed work. Documentation, code, comments and commits are in English; tutoring with ChatGPT is in Hebrew. Archive older architectures outside the active documents.
 
 ## 9. Development environment
 
 - **macOS (Apple Silicon, 16 GB RAM)** with AppleClang and CMake. The portable application must keep building and passing its tests here.
-- **Ubuntu Server ARM64 VM in UTM** (existing), reached over SSH, with GCC, CMake, Git and GDB; Clang, Valgrind and Docker are installed by the milestones that need them. All Linux-specific work is built, tested and diagnosed here. Tool versions are recorded by command (L01, L03), not assumed.
-- **Linux CI runners** (M15) provide a second Linux environment, usually x86-64, and the fallback for TSan (L13).
+- **Ubuntu Server ARM64 VM in UTM** (existing), reached over SSH, with GCC, CMake, Git and GDB; Clang, Valgrind and Docker are installed by the milestones that need them. All Linux-specific work is built, tested and diagnosed here. Tool versions are recorded by command (L11, L13), not assumed.
+- **Linux CI runners** (M26) provide a second Linux environment, usually x86-64, and the fallback for TSan (L32).
 - Software is installed only when a milestone needs it; steps that need `sudo` are documented.
 
 | Tool | Milestone | Known VM limitation | Alternative |
 | --- | --- | --- | --- |
-| TSan | L13 | Can fail with "unexpected memory mapping" under high ASLR entropy | Lower `vm.mmap_rnd_bits` (needs `sudo`), or run TSan in CI |
-| GDB attach | L12 | `ptrace_scope` blocks attaching to a running process | Start the process under GDB, or adjust `ptrace_scope` with `sudo` |
-| Timing | M13, M23, L12 | Shared, noisy vCPUs | Repeated runs, median and spread; results are relative, not hardware claims |
+| TSan | L32 | Can fail with "unexpected memory mapping" under high ASLR entropy | Lower `vm.mmap_rnd_bits` (needs `sudo`), or run TSan in CI |
+| GDB attach | L31 | `ptrace_scope` blocks attaching to a running process | Start the process under GDB, or adjust `ptrace_scope` with `sudo` |
+| Timing | M19, M21, L31 | Shared, noisy vCPUs | Repeated runs, median and spread; results are relative, not hardware claims |
 
 ## 10. C++ and Linux coverage (V1)
 
 | Area | Milestones |
 | --- | --- |
-| Program structure, compilation stages, headers, separate compilation | M01, M04, M05, L03 |
+| Program structure, compilation stages, headers, separate compilation | M01, M04, M05, L13 |
 | Functions, references, `const`, `std::string`, streams | M02, M04 |
-| Memory, lifetime, RAII, ownership | M03, M06, L06 |
-| Classes, encapsulation, copy/move, Rule of Zero/Three/Five, `noexcept`, `std::exchange` | M05, M06, L06 |
+| Memory, lifetime, RAII, ownership | M03, M06, L16 |
+| Classes, encapsulation, copy/move, Rule of Zero/Three/Five, `noexcept`, `std::exchange` | M05, M06, L16 |
 | STL containers, iterators, algorithms, lambdas, complexity | M07 |
-| Error handling: `std::optional`, exceptions, exception safety, `std::error_code`/`std::system_error` | M04, M08, L06 |
+| Error handling: `std::optional`, exceptions, exception safety, `std::error_code`/`std::system_error` | M04, M08, L16 |
 | Inheritance, virtual functions, templates | M09 |
-| Testing: unit, CLI, end-to-end, concurrency, integration, regression | M04, M10, M13, M20, M25, L14 |
-| Threads, mutexes, deadlock, `std::jthread` | M12 |
-| Condition variables, bounded queues, producer-consumer, error propagation between threads | M13 |
-| Atomics, compare-and-swap, memory ordering, lock-free progress | M22, M23 |
-| External libraries, optional dependencies (SQLite, HTTP, JSON) | M20, M24, M25 |
-| Linux workflow: SSH, filesystem, permissions, environment, packages, Git across machines | L01 |
-| Bash scripting and build automation | L02 |
-| GCC/Clang, warnings, Debug/Release | L03 |
-| ELF, static and shared libraries, dynamic loader, name mangling, ABI | L04 |
-| System calls, file descriptors, `open`/`read`/`close`/`lseek`, `errno`, `EINTR` | L05, L06 |
-| Processes: `fork`, `exec`, `waitpid`, zombies, descriptor inheritance | L08 |
-| Pipes, `dup2`, redirection, standard input | L09 |
-| POSIX threads and their relationship to `std::thread` | L10 |
-| Signals, async-signal safety, graceful shutdown, `SIGPIPE` | L11 |
-| Debugging and diagnostics: GDB, `strace`, Valgrind, `/proc`, `lsof`, `ps`/`top`, context switches | L07, L12 |
-| Undefined behavior and sanitizers (ASan, LSan, UBSan, TSan) | L13 |
-| Docker | M14 |
-| CI/CD (GitHub Actions) | M15, L13 |
-| Release engineering: validation, documentation, demonstration | M10, L14 |
+| Testing: unit, CLI, end-to-end, concurrency, integration, regression | M04, M10, M19, M23, M24, L33 |
+| Threads, mutexes, deadlock, `std::jthread` | M18 |
+| Condition variables, bounded queues, producer-consumer, error propagation between threads | M19 |
+| Atomics, compare-and-swap, memory ordering, lock-free progress | M20, M21 |
+| External libraries, optional dependencies (SQLite, HTTP, JSON) | M23, M22, M24 |
+| Linux workflow: SSH, filesystem, permissions, environment, packages, Git across machines | L11 |
+| Bash scripting and build automation | L12 |
+| GCC/Clang, warnings, Debug/Release | L13 |
+| ELF, static and shared libraries, dynamic loader, name mangling, ABI | L14 |
+| System calls, file descriptors, `open`/`read`/`close`/`lseek`, `errno`, `EINTR` | L15, L16 |
+| Processes: `fork`, `exec`, `waitpid`, zombies, descriptor inheritance | L27 |
+| Pipes, `dup2`, redirection, standard input | L28 |
+| POSIX threads and their relationship to `std::thread` | L29 |
+| Signals, async-signal safety, graceful shutdown, `SIGPIPE` | L30 |
+| Debugging and diagnostics: GDB, `strace`, Valgrind, `/proc`, `lsof`, `ps`/`top`, context switches | L17, L31 |
+| Undefined behavior and sanitizers (ASan, LSan, UBSan, TSan) | L32 |
+| Docker | M25 |
+| CI/CD (GitHub Actions) | M26, L32 |
+| Release engineering: validation, documentation, demonstration | M10, L33 |
 
 ## 11. Version boundaries and deferred functionality
 

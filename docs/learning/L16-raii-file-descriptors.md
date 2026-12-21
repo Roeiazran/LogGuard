@@ -1,4 +1,4 @@
-# L06 — RAII File Descriptor Management
+# L16 — RAII File Descriptor Management
 
 ## Status
 Not started
@@ -13,12 +13,12 @@ Cycle 2 — Linux Foundations
 Project Feature (P)
 
 ## Prerequisites
-L05, M06
+L15, M06
 
 ## Objective
 Apply the ownership rules from M03 and M06 to an operating-system resource. A move-only owner makes "every
-descriptor is closed exactly once" a property of the type instead of a property of every code path. L08, L09 and
-L11 reuse it. This milestone also decides how the Linux application is structured, and records the stream vs. POSIX
+descriptor is closed exactly once" a property of the type instead of a property of every code path. L27, L28 and
+L30 reuse it. This milestone also decides how the Linux application is structured, and records the stream vs. POSIX
 decision in an ADR.
 
 ## Learning Topics
@@ -36,7 +36,7 @@ decision in an ADR.
 - `std::exchange` for implementing moves.
 - `close` failure: why a destructor can't report it with an exception, and what to do instead (log, or an explicit `close()` that reports).
 - Exception safety: the nothrow, strong and basic guarantees, and how RAII gives the basic guarantee.
-- `O_CLOEXEC` and descriptor leaks into child processes (used again in L08).
+- `O_CLOEXEC` and descriptor leaks into child processes (used again in L27).
 - POSIX error reporting in C++: `std::error_code`, `std::system_error`, `std::generic_category()` vs. returning `errno`; choosing one style for the Linux layer.
 - Namespaces for the Linux layer; no `using namespace` in headers.
 - Compile-time checks: `static_assert(!std::is_copy_constructible_v<T>)`, `std::is_nothrow_move_constructible_v<T>`.
@@ -47,7 +47,7 @@ decision in an ADR.
 
 ## Practical Task
 1. Write a reusable, move-only RAII file-descriptor owner for the Linux layer.
-2. Integrate it into the L05 POSIX reader, removing manual `close` calls.
+2. Integrate it into the L15 POSIX reader, removing manual `close` calls.
 3. Test copying (compile-time), moving, moved-from state, self-move, and closing on error paths.
 4. Decide whether a separate Linux application target is justified by the current code (for example a Linux-only
    library plus an executable that reuses the shared core), and establish it if so.
@@ -64,9 +64,9 @@ decision in an ADR.
 - [ ] Self-move assignment leaves a valid object, and a test covers it.
 - [ ] Moves and the destructor are `noexcept`, checked with `static_assert`.
 - [ ] Every descriptor is opened with `O_CLOEXEC` and closed exactly once, including when an exception or error path leaves the reader early (tests plus `/proc/self/fd` or `strace`).
-- [ ] The POSIX reader uses the owner, and all L05 comparison tests still pass.
+- [ ] The POSIX reader uses the owner, and all L15 comparison tests still pass.
 - [ ] The portable `logguard` executable and its tests are unchanged on macOS and Linux.
-- [ ] ADR 0004 records stream vs. POSIX file I/O: context, alternatives, decision, consequences, and supporting observations from L05.
+- [ ] ADR 0004 records stream vs. POSIX file I/O: context, alternatives, decision, consequences, and supporting observations from L15.
 
 ## Validation
 Run the tests in the VM in Debug and Release. Run the POSIX path under `strace -e trace=openat,close` and count

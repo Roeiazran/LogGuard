@@ -1,4 +1,4 @@
-# M13 — Concurrent Log Analysis
+# M19 — Concurrent Log Analysis
 
 ## Status
 Not started
@@ -13,12 +13,12 @@ Cycle 3 — C++ Concurrency and Application Foundations
 Project Feature (P)
 
 ## Prerequisites
-M12
+M18
 
 ## Objective
 Add an optional concurrent processing path to LogGuard: one thread reads lines and another parses and analyzes
 them, connected by a bounded queue. The sequential path stays the default and the correctness reference. This is
-the concurrency foundation for M22, M23, L10, L11 and L12, and the first concurrency design decision recorded in an
+the concurrency foundation for M20, M21, L29, L30 and L31, and the first concurrency design decision recorded in an
 ADR.
 
 ## Learning Topics
@@ -35,7 +35,7 @@ ADR.
 
 ### During Implementation
 - Simple timing with `std::chrono::steady_clock`, and why one measurement is not a benchmark.
-- Running the tests through the L02 repeat script.
+- Running the tests through the L12 repeat script.
 
 ## Practical Task
 1. Write a bounded blocking queue with a fixed capacity and close semantics, with unit tests.
@@ -47,8 +47,8 @@ ADR.
 
 ## Scope Boundaries
 - No thread pool, futures or task scheduling (V2).
-- No lock-free queue (M23 is a separate exercise; production integration is V3).
-- No signal handling (L11). The default sequential path and the §1 contract are unchanged.
+- No lock-free queue (M21 is a separate exercise; production integration is V3).
+- No signal handling (L30). The default sequential path and the §1 contract are unchanged.
 
 ## Acceptance Criteria
 - [ ] Without the concurrent option, behavior and output are byte-identical to before, and the end-to-end test passes unchanged.

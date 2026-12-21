@@ -1,4 +1,4 @@
-# L04 — ELF and Linking
+# L14 — ELF and Linking
 
 ## Status
 Not started
@@ -13,12 +13,12 @@ Cycle 2 — Linux Foundations
 Practical Exercise (E)
 
 ## Prerequisites
-L03
+L13
 
 ## Objective
 See what a build actually produces. LogGuard already links its own static libraries (`parser`, `analyzer`, `cli`).
 This milestone inspects them as ELF files, builds a shared variant, and diagnoses the linking failures that appear
-once external libraries arrive (SQLite in M24, an HTTP library in M20).
+once external libraries arrive (SQLite in M22, an HTTP library in M23).
 
 ## Learning Topics
 
@@ -55,7 +55,7 @@ once external libraries arrive (SQLite in M24, an HTTP library in M20).
 - Don't change the production build layout permanently unless you decide it's justified; a shared build can stay an
   option or a separate build directory.
 - No symbol visibility tuning, linker scripts or versioned symbols.
-- No external libraries yet (M20, M24).
+- No external libraries yet (M23, M22).
 
 ## Acceptance Criteria
 - [ ] The shared-library build passes all tests, and `ldd` shows the project library resolved from the build tree.
@@ -67,7 +67,7 @@ once external libraries arrive (SQLite in M24, an HTTP library in M20).
 - [ ] The default build and all tests are unchanged on macOS and Linux.
 
 ## Validation
-Rebuild from clean directories (static and shared) with the L02 script, then run the recorded inspection commands
+Rebuild from clean directories (static and shared) with the L12 script, then run the recorded inspection commands
 again and compare the output with the notes.
 
 ## Engineering Decisions

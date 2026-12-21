@@ -1,4 +1,4 @@
-# L02 — Bash and Build Automation
+# L12 — Bash and Build Automation
 
 ## Status
 Not started
@@ -13,12 +13,12 @@ Cycle 2 — Linux Foundations
 Engineering Tooling (T)
 
 ## Prerequisites
-L01
+L11
 
 ## Objective
 Replace repeated manual build commands with small, reliable scripts. The later milestones depend on them: clean
-Debug and Release builds before every review, and a repeat script for the concurrency tests in M12, M13, M22 and
-M23. A script that hides a failure is worse than no script, so error propagation is the core of this milestone.
+Debug and Release builds before every review, and a repeat script for the concurrency tests in M18, M19, M20 and
+M21. A script that hides a failure is worse than no script, so error propagation is the core of this milestone.
 
 ## Learning Topics
 
@@ -55,7 +55,7 @@ Add a `scripts/` directory with:
 The scripts must work on macOS and in the VM. The interface (names, options) is your decision.
 
 ## Scope Boundaries
-- No compiler selection or warning flags (L03), no sanitizer configurations (L13), no CI (M15).
+- No compiler selection or warning flags (L13), no sanitizer configurations (L32), no CI (M26).
 - No changes to source code or tests, apart from a temporary, reverted break used to prove failure detection.
 - Don't wrap CMake in a large framework; keep each script short and readable.
 

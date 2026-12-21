@@ -1,4 +1,4 @@
-# L13 — Sanitizers and Memory Diagnostics
+# L32 — Sanitizers and Memory Diagnostics
 
 ## Status
 Not started
@@ -13,11 +13,11 @@ Cycle 4 — Linux Processes and Concurrency
 Engineering Tooling (T)
 
 ## Prerequisites
-L07, M13, M22, M23, M15
+L17, M19, M20, M21, M26
 
 ## Objective
 Make undefined behavior, memory errors and data races visible automatically. Separate sanitizer builds run the
-whole test suite, including the concurrency code from M13, M22 and M23, locally and in CI. By the end of V1, "the
+whole test suite, including the concurrency code from M19, M20 and M21, locally and in CI. By the end of V1, "the
 tests pass" also means "the sanitizers are clean".
 
 ## Learning Topics
@@ -31,7 +31,7 @@ tests pass" also means "the sanitizers are clean".
 - ARM64 VM restrictions: TSan can fail with "unexpected memory mapping" under high ASLR entropy; lowering `vm.mmap_rnd_bits` needs `sudo`; the alternative is the Linux CI runner.
 - Valgrind Memcheck vs. ASan: speed, coverage, when to use each; Valgrind's Helgrind/DRD at a conceptual level.
 - Reading reports: the first frame in your code, the allocation and free stacks, and suppressions (only with justification).
-- Separate build directories per sanitizer configuration, and adding them to the L02 scripts and the M15 CI.
+- Separate build directories per sanitizer configuration, and adding them to the L12 scripts and the M26 CI.
 
 ### During Implementation
 - Confirming each tool on a known bug before trusting a clean result.
@@ -42,7 +42,7 @@ tests pass" also means "the sanitizers are clean".
    overflow, a use-after-free, a leak, a signed overflow and a data race. Keep them out of the test suite.
 2. Add CMake configurations for ASan with UBSan (and LSan), and for TSan, each in a separate build directory.
 3. Run the full test suite, including the concurrency tests, under each configuration.
-4. Add a sanitizer job to the M15 CI workflow; run TSan there if it can't run in the VM.
+4. Add a sanitizer job to the M26 CI workflow; run TSan there if it can't run in the VM.
 5. Fix every real finding with a regression test.
 
 ## Scope Boundaries
@@ -53,13 +53,13 @@ tests pass" also means "the sanitizers are clean".
 ## Acceptance Criteria
 - [ ] Each isolated bug is detected by its intended tool, and the key report line is recorded in a comment.
 - [ ] All tests pass under ASan with UBSan and LSan, with no reports.
-- [ ] All tests, including M13, M22 and M23 concurrency code, pass under TSan with no reports, in the VM or in CI (the VM limitation and the attempted workaround are recorded if needed).
+- [ ] All tests, including M19, M20 and M21 concurrency code, pass under TSan with no reports, in the VM or in CI (the VM limitation and the attempted workaround are recorded if needed).
 - [ ] UBSan is configured to fail the run on the first error.
-- [ ] The L02 scripts can build and test each sanitizer configuration, and the CI workflow runs at least the ASan+UBSan job on every push.
+- [ ] The L12 scripts can build and test each sanitizer configuration, and the CI workflow runs at least the ASan+UBSan job on every push.
 - [ ] Each real product bug found is fixed with a regression test, or "none found" is recorded.
 
 ## Validation
-Run each sanitizer configuration with the L02 script in the VM, and check the CI run. Temporarily introduce one
+Run each sanitizer configuration with the L12 script in the VM, and check the CI run. Temporarily introduce one
 bug in a test to confirm that the CI sanitizer job fails, then revert.
 
 ## Engineering Decisions

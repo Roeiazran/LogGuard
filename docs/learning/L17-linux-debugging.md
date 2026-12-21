@@ -1,4 +1,4 @@
-# L07 — Linux Debugging Fundamentals
+# L17 — Linux Debugging Fundamentals
 
 ## Status
 Not started
@@ -13,12 +13,12 @@ Cycle 2 — Linux Foundations
 Engineering Tooling (T)
 
 ## Prerequisites
-L06
+L16
 
 ## Objective
 Build a repeatable way to investigate failures instead of guessing. Each investigation follows the same record:
 symptom, hypothesis, tool, evidence, cause, fix. The concurrency milestones that follow depend on these tools,
-and L12 and L13 extend them.
+and L31 and L32 extend them.
 
 ## Learning Topics
 
@@ -51,7 +51,7 @@ For each, identify the cause, correct it, and write a diagnosis record. Put deli
 isolated exercises or temporary branches.
 
 ## Scope Boundaries
-- No sanitizers (L13) and no thread diagnostics (L12).
+- No sanitizers (L32) and no thread diagnostics (L31).
 - No core-dump configuration (V3 covers advanced GDB and core dumps).
 - No deliberate defects remain in production code.
 

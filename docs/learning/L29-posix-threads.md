@@ -1,4 +1,4 @@
-# L10 — POSIX Threads
+# L29 — POSIX Threads
 
 ## Status
 Not started
@@ -13,10 +13,10 @@ Cycle 4 — Linux Processes and Concurrency
 Practical Exercise (E)
 
 ## Prerequisites
-M12, M13
+M18, M19
 
 ## Objective
-See what `std::thread`, `std::mutex` and `std::condition_variable` are built on, by reimplementing the M12
+See what `std::thread`, `std::mutex` and `std::condition_variable` are built on, by reimplementing the M18
 two-input exercise with pthreads. The comparison shows what the C++ standard library adds (RAII, type safety,
 exceptions) and what the C API exposes (attributes, error codes).
 
@@ -33,15 +33,15 @@ exceptions) and what the C API exposes (attributes, error codes).
 
 ### During Implementation
 - `man 3 pthread_create`, `man 3 pthread_cond_wait`.
-- Observing both versions with `ps -L` (L12 goes deeper).
+- Observing both versions with `ps -L` (L31 goes deeper).
 
 ## Practical Task
-In `exercises/`, reimplement the M12 two-input exercise with pthreads: two threads analyze two inputs with the
+In `exercises/`, reimplement the M18 two-input exercise with pthreads: two threads analyze two inputs with the
 existing parser and analyzer, and the results are merged. Add a small pthread condition-variable hand-off. Compare
 the two implementations in a short note: lines of code, error handling, cleanup on early return, and safety.
 
 ## Scope Boundaries
-- Don't rewrite the production concurrency (M13) with pthreads.
+- Don't rewrite the production concurrency (M19) with pthreads.
 - No thread pools, scheduling policies or CPU affinity (V3).
 
 ## Acceptance Criteria
