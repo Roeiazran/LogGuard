@@ -1,36 +1,70 @@
 # M14 — Docker
 
-**Status:** Not started
-**Estimated duration:** 1–2 days
+## Status
+Not started
 
-## Learning topics
-Prerequisite: M11.
+## Version
+V1 — Foundations & Linux Integration
 
-### Before implementation
-- Images vs. containers; what a container shares with the host.
-- Dockerfile instructions: `FROM`, `RUN`, `COPY`, `WORKDIR`, `ENTRYPOINT`/`CMD`.
-- The build context and `.dockerignore`; image layers and the build cache.
-- Bind mounts, for giving a container access to host files.
-- `docker build` and `docker run`; container exit codes.
-- Reproducibility basics: pinning base-image versions; image CPU architecture (for example arm64 vs. amd64).
+## Learning Cycle
+Cycle 3 — C++ Concurrency and Application Foundations
 
-### During implementation
-- Rebuilding without the cache (`--no-cache`) to check a clean build.
+## Deliverable Type
+Engineering Tooling (T)
 
-## Implementation task
-Create a small Linux container that builds and runs the existing C++ CLI. Document how to analyze a sample file
-mounted from the host. No orchestration and no production infrastructure.
+## Prerequisites
+L01, L02
 
-## Acceptance criteria
+## Objective
+Provide a reproducible Linux build of LogGuard in a container, so anyone with Docker gets the same toolchain and
+the same results. It also prepares the ground for CI (M15), which runs on Linux.
+
+## Learning Topics
+
+### Before Implementation
+- Images vs. containers; what a container shares with the host (the kernel) and what it isolates (filesystem, processes, network).
+- Dockerfile instructions: `FROM`, `RUN`, `COPY`, `WORKDIR`, `ENTRYPOINT` vs. `CMD`, `USER`.
+- The build context and `.dockerignore`; image layers and the build cache; ordering instructions so that dependency installation is cached.
+- Multi-stage builds: a build stage with the compiler, and a smaller runtime stage with only the executable (optional, if it stays simple).
+- Bind mounts (`-v`/`--mount`) for giving a container access to a host log file; file permissions and the container user.
+- `docker build` and `docker run`; container exit codes and how they reach the host shell.
+- Reproducibility: pinning the base-image version; image architecture (`linux/arm64` in the VM vs. `linux/amd64`).
+- Installing Docker in the VM (needs `sudo`), and the `docker` group.
+
+### During Implementation
+- `docker build --no-cache` to check a clean build.
+- `docker image ls` and `docker history` to inspect layers and size.
+
+## Practical Task
+Create a Dockerfile and `.dockerignore` that build LogGuard, run its tests, and run the CLI on a log file mounted
+from the host. Document the build and run commands, and compare the container's output with the native output.
+
+## Scope Boundaries
+- No orchestration (Compose, Kubernetes), no registry publishing, no production infrastructure.
+- Optional integrations (HTTP, SQLite) stay off in the default image unless you decide otherwise and document it.
+
+## Acceptance Criteria
 - [ ] `docker build --no-cache` succeeds from a clean checkout.
-- [ ] The tests run successfully inside the container (during the build or with a documented run command).
-- [ ] Analyzing a bind-mounted sample in the container gives output identical to the local run (compared with `diff`).
+- [ ] The tests run successfully inside the container (during the build or through a documented command).
+- [ ] Analyzing a bind-mounted `sample.log` in the container gives output identical to the native run (`diff`).
 - [ ] A missing input file gives a nonzero `docker run` exit code.
-- [ ] Build output and other unneeded files are excluded through `.dockerignore`.
-- [ ] The README documents the exact build and run commands.
+- [ ] `.dockerignore` excludes build directories and other unneeded files.
+- [ ] The base image is pinned, and the README documents the exact commands.
 
-## Learning resources
+## Validation
+Run the documented commands in the VM from a fresh clone. Compare outputs with `diff`, and check the exit codes
+for the success and missing-file cases.
+
+## Engineering Decisions
+- Single-stage vs. multi-stage image. Record the reason in the README; no ADR.
+
+## Estimated Effort
+- Learning: 2–3 hours
+- Implementation: 2–4 hours
+- Testing and documentation: 1–2 hours
+
+## Learning Resources
 <!-- Added by the developer. -->
 
-## Personal notes
+## Personal Notes
 <!-- Added by the developer. -->

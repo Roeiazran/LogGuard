@@ -153,10 +153,16 @@ interactive menu:
 
 ## Roadmap
 
-The next milestones, described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md):
+The roadmap is planned, not implemented. Version 0.1.0 is the current release. The full plan, the V1 milestone
+index and progress are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-- Linux systems programming and a concurrent reader/analyzer path.
-- Docker and continuous integration.
-- A machine-learning baseline in Python, exported to ONNX and run from C++.
-- A local HTTP API and a web dashboard, then SQLite history and a React interface.
-- A small cloud deployment.
+- **V1 — Foundations & Linux Integration (current):** C++ foundations (done in v0.1.0), then a Linux development
+  workflow, POSIX file I/O, a Linux-specific application sharing the portable core, concurrency and atomics,
+  optional SQLite persistence and HTTP API, Docker, CI, processes, pipes, signals, diagnostics and sanitizers.
+- **V2 — Advanced C++ & Linux Systems Programming:** live log monitoring, multiple detection rules, thread pools,
+  TCP ingestion with `epoll`, and a systemd service.
+- **V3 — High-Performance & Embedded Linux Systems:** benchmarking and profiling, memory and cache optimization,
+  embedded-oriented C++, cross-compilation and embedded Linux deployment.
+- **V4 — Distributed Systems:** distributed log collection and analysis.
+- **V5 — AI Infrastructure:** machine-learning detection and native C++ inference.
+- **V6 — Product & Cloud Platform:** web dashboard and cloud deployment.
