@@ -26,7 +26,8 @@ milestones are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); per-mi
 - A C++ compiler with C++20 support
 - CMake 3.20 or newer (the project needs 3.16; `ctest --test-dir` below needs 3.20)
 
-Tested on macOS 26.6.2 (arm64) with AppleClang 12.0.5 and CMake 4.4.5.
+Tested on macOS 26.6.2 (arm64) with AppleClang 12.0.5 and CMake 4.4.5, and on Ubuntu 24.04 (AArch64) with GCC
+13.3.0 and CMake 3.28.3 (see [Linux development environment](#linux-development-environment)).
 
 ## Build
 
@@ -140,6 +141,85 @@ Error: cannot open file missing.log
   trigger reliably.
 - On macOS (libc++), a directory path opens successfully and reads as an empty file, so it is reported as
   `Total lines: 0` with exit code 0 instead of an error.
+
+## Linux development environment
+
+LogGuard is developed on macOS and also built, tested and debugged in an Ubuntu virtual machine.
+
+### VM configuration
+
+| Item | Value | Command |
+|---|---|---|
+| Host | macOS on Apple Silicon, UTM | |
+| OS | Ubuntu 24.04.5 LTS | `lsb_release -ds` |
+| Architecture | `aarch64` | `uname -m` |
+| CPUs | 4 | `nproc` |
+| RAM | 3.8 GiB | `free -h` |
+| Disk | 39 GB | `df -h ~` |
+| GCC / G++ | 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.2) | `gcc --version`, `g++ --version` |
+| CMake | 3.28.3 | `cmake --version` |
+| Git | 2.43.0 | `git --version` |
+| GDB | 15.1 | `gdb --version` |
+| Make | 4.3 | `make --version` |
+
+### Connecting
+
+Key-based SSH (Ed25519) with a host alias in `~/.ssh/config` on macOS:
+
+```text
+Host logguard-vm
+    HostName <vm-ip>
+    User <user>
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+```
+
+```bash
+ssh logguard-vm
+```
+
+### Moving code between macOS and the VM
+
+macOS is the single source of truth: code is edited and committed there, and copied to `~/logguard` in the VM
+with `rsync`. From the repository root on macOS:
+
+```bash
+rsync -av --delete \
+    --exclude='.git/' \
+    --exclude='build/' \
+    --exclude='build-*/' \
+    --exclude='.DS_Store' \
+    --exclude='.vscode/' \
+    --exclude='docs/learning.zip' \
+    --exclude='/tmp/' \
+    --exclude='/CLAUDE.md' \
+    ./ logguard-vm:~/logguard/
+```
+
+The excluded paths are build output, Git metadata, editor settings and local files that are not tracked by Git;
+the VM needs only the tracked sources to build and test. `--delete` removes files in the VM that no longer
+exist on macOS, so the VM stays an exact mirror; excluded paths, such as the VM's own `build/`, are never deleted.
+Add `-n` for a dry run that lists the changes without making them.
+
+We chose rsync because it allows us to maintain macOS as the single source of truth while using Ubuntu as a
+separate environment for building, testing, and debugging. It enables fast, incremental synchronization without
+requiring a Git commit and push for every experimental change. It also keeps platform-specific build artifacts
+isolated, reducing the risk of compatibility issues between macOS and Linux.
+
+### Building and testing in the VM
+
+```bash
+ssh logguard-vm
+cd ~/logguard
+rm -rf build
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/logguard sample.log > /tmp/sample.out
+diff /tmp/sample.out tests/expected/sample.out && echo "IDENTICAL"
+```
+
+All 16 tests pass, and the sample output is identical to [tests/expected/sample.out](tests/expected/sample.out).
 
 ## Learning exercises
 

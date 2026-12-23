@@ -1,7 +1,7 @@
 # L11 — Linux Development Workflow
 
 ## Status
-Not started
+Done
 
 ## Version
 V1 — Foundations & Linux Integration
@@ -59,12 +59,12 @@ The application itself doesn't change.
 - No reinstallation of Ubuntu and no new VM.
 
 ## Acceptance Criteria
-- [ ] `ssh <alias>` from macOS logs in to the VM with a key and without a password prompt.
-- [ ] The README records the VM configuration, Ubuntu version, `uname -m` output, and the GCC and CMake versions, all taken from command output.
-- [ ] The README describes how code moves between macOS and the VM, and which side is the source of truth.
-- [ ] A clean configure, build and `ctest --output-on-failure` succeed in the VM, with every existing test passing.
-- [ ] The CLI run on `sample.log` in the VM produces output identical to `tests/expected/sample.out` (checked with `diff`).
-- [ ] The macOS build and tests still pass from the same commit.
+- [x] `ssh <alias>` from macOS logs in to the VM with a key and without a password prompt.
+- [x] The README records the VM configuration, Ubuntu version, `uname -m` output, and the GCC and CMake versions, all taken from command output.
+- [x] The README describes how code moves between macOS and the VM, and which side is the source of truth.
+- [x] A clean configure, build and `ctest --output-on-failure` succeed in the VM, with every existing test passing.
+- [x] The CLI run on `sample.log` in the VM produces output identical to `tests/expected/sample.out` (checked with `diff`).
+- [x] The macOS build and tests still pass from the same commit.
 
 ## Validation
 Run the documented commands from a new terminal on macOS: connect with the alias, update the code in the VM,
