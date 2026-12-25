@@ -1,7 +1,7 @@
 # L12 — Bash and Build Automation
 
 ## Status
-Not started
+Done
 
 ## Version
 V1 — Foundations & Linux Integration
@@ -60,13 +60,13 @@ The scripts must work on macOS and in the VM. The interface (names, options) is 
 - Don't wrap CMake in a large framework; keep each script short and readable.
 
 ## Acceptance Criteria
-- [ ] The build script exits 0 when everything passes, and nonzero when configure, build or any test fails (each case shown by a temporary break, then reverted).
-- [ ] Debug and Release use separate build directories, and both run CTest.
-- [ ] The clean step can never delete anything outside the project's build directories (the paths are fixed or validated).
-- [ ] The repeat script runs a command N times, reports the first failing iteration and its exit code, and exits nonzero on failure.
-- [ ] Invalid arguments (missing N, non-numeric N) print a usage message to stderr and exit nonzero.
-- [ ] All scripts use strict mode and quote their variables, and they work from a path containing a space.
-- [ ] The scripts run on macOS and in the VM, and the README documents them.
+- [x] The build script exits 0 when everything passes, and nonzero when configure, build or any test fails (each case shown by a temporary break, then reverted).
+- [x] Debug and Release use separate build directories, and both run CTest.
+- [x] The clean step can never delete anything outside the project's build directories (the paths are fixed or validated).
+- [x] The repeat script runs a command N times, reports the first failing iteration and its exit code, and exits nonzero on failure.
+- [x] Invalid arguments (missing N, non-numeric N) print a usage message to stderr and exit nonzero.
+- [x] All scripts use strict mode and quote their variables, and they work from a path containing a space.
+- [x] The scripts run on macOS and in the VM, and the README documents them.
 
 ## Validation
 Run each script on both machines. For the failure cases, introduce one failing test and one compile error, run the

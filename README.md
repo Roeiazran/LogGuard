@@ -66,6 +66,45 @@ The suite has 16 tests and passes in both Debug and Release builds:
 The tests use a small framework-free `check` helper instead of `assert`, so they also detect failures in Release
 builds, where `NDEBUG` disables `assert`.
 
+## Scripts
+
+Bash scripts in [scripts/](scripts/) automate the build and test commands. They work on macOS (Bash 3.2) and
+on Ubuntu (Bash 5.2), from any directory and from a path that contains spaces. They use strict mode
+(`set -euo pipefail`), so they stop at the first failing command.
+
+| Script | What it does |
+|---|---|
+| `scripts/build.sh [debug\|release]` | Configures, builds and runs CTest. With no argument, Debug in `build-debug/` and then Release in `build-release/`; with an argument, only that type. |
+| `scripts/clean.sh` | Deletes only `build-debug/` and `build-release/` in the repository, then runs `build.sh`. It refuses to delete anything if it is not inside the LogGuard repository. |
+| `scripts/repeat.sh N command [args...]` | Runs a command N times (1–999999) and stops at the first failure, reporting the failing iteration and its exit code. |
+
+```bash
+./scripts/build.sh            # Debug and Release
+./scripts/build.sh debug      # Debug only
+./scripts/clean.sh            # clean rebuild of both
+./scripts/repeat.sh 100 ./build-debug/tests/parser_tests
+```
+
+`build.sh` and `clean.sh` accept `-h` or `--help`. All scripts print a usage message to standard error for
+invalid arguments.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | `clean.sh` only: not run inside the LogGuard repository |
+| 2 | Invalid arguments |
+| Other | The failing command's own exit code: for example 1 when CMake configuration fails, 2 when the build fails (from `make`) and 8 when a test fails (from `ctest`); for `repeat.sh`, the exit code of the repeated command |
+
+A build failure and invalid arguments both exit with 2; the `==>` progress lines show which stage failed.
+
+Failure detection was checked on both machines with temporary breaks, which were then reverted: an unknown
+command in `CMakeLists.txt` (exit 1, configure), a syntax error in `src/parser.cpp` (exit 2, build) and an extra
+line in `tests/expected/sample.out` (exit 8, test).
+
+We chose several small scripts instead of one script with options because each script has one purpose, which
+keeps it simple and its arguments easy to validate, and some scripts, such as `repeat.sh`, are unrelated to the
+others.
+
 ## Usage
 
 ```bash
@@ -164,18 +203,10 @@ LogGuard is developed on macOS and also built, tested and debugged in an Ubuntu 
 
 ### Connecting
 
-Key-based SSH (Ed25519) with a host alias in `~/.ssh/config` on macOS:
-
-```text
-Host logguard-vm
-    HostName <vm-ip>
-    User <user>
-    IdentityFile ~/.ssh/id_ed25519
-    IdentitiesOnly yes
-```
+Key-based SSH (Ed25519) with the host alias `linux-vm` in `~/.ssh/config` on macOS:
 
 ```bash
-ssh logguard-vm
+ssh linux-vm
 ```
 
 ### Moving code between macOS and the VM
@@ -193,7 +224,7 @@ rsync -av --delete \
     --exclude='docs/learning.zip' \
     --exclude='/tmp/' \
     --exclude='/CLAUDE.md' \
-    ./ logguard-vm:~/logguard/
+    ./ linux-vm:~/logguard/
 ```
 
 The excluded paths are build output, Git metadata, editor settings and local files that are not tracked by Git;
@@ -209,7 +240,7 @@ isolated, reducing the risk of compatibility issues between macOS and Linux.
 ### Building and testing in the VM
 
 ```bash
-ssh logguard-vm
+ssh linux-vm
 cd ~/logguard
 rm -rf build
 cmake -S . -B build
@@ -220,6 +251,7 @@ diff /tmp/sample.out tests/expected/sample.out && echo "IDENTICAL"
 ```
 
 All 16 tests pass, and the sample output is identical to [tests/expected/sample.out](tests/expected/sample.out).
+The [scripts](#scripts) also run in the VM, for example `~/logguard/scripts/build.sh`.
 
 ## Learning exercises
 

@@ -1,6 +1,6 @@
 # LogGuard — C++ and Linux Systems Project
 
-**Current version:** V1 — Foundations & Linux Integration (Cycle 1 done in v0.1.0; L11 done; L12 is next)
+**Current version:** V1 — Foundations & Linux Integration (Cycle 1 done in v0.1.0; L11–L12 done; L13 is next)
 **Roadmap:** V1–V6 overview, with a detailed plan for V1 only. Replaces the original 27-milestone plan (M01–M27).
 **Language:** C++20, used consistently.
 **Product:** A log analysis, monitoring and anomaly-detection tool. It starts as a portable command-line analyzer (implemented, v0.1.0), gains a Linux-specific application that reuses the same core, and later grows into a live Linux monitor, a high-performance and embedded-capable system, and eventually a distributed, intelligent monitoring platform.
@@ -257,7 +257,7 @@ V1–V3 are the primary professional learning objectives. V4–V6 are future ext
 
 | Version | Focus | Status |
 | --- | --- | --- |
-| **V1 — Foundations & Linux Integration** | Portable C++ foundations (done), Linux development and POSIX I/O, concurrency, optional HTTP and SQLite, Docker, CI, processes, pipes, signals, diagnostics | Current: Cycle 1 done (v0.1.0); L11 done; L12 is next |
+| **V1 — Foundations & Linux Integration** | Portable C++ foundations (done), Linux development and POSIX I/O, concurrency, optional HTTP and SQLite, Docker, CI, processes, pipes, signals, diagnostics | Current: Cycle 1 done (v0.1.0); L11–L12 done; L13 is next |
 | **V2 — Advanced C++ & Linux Systems Programming** | Live monitoring application | Future |
 | **V3 — High-Performance & Embedded Linux Systems** | Performance engineering and resource-constrained deployment | Future |
 | **V4 — Distributed Systems** | Distributed log collection and analysis | Future |
@@ -316,7 +316,7 @@ Progress is tracked here and in each file's `Status` section (`Not started`, `In
 | 9 | M09 | [Interfaces, polymorphism and templates (fundamentals)](learning/M09-polymorphism-templates.md) | 1 | — | M05, M06 | — | Done |
 | 10 | M10 | [Testing, documentation and first release](learning/M10-testing-docs-release.md) | 1 | — | M04–M09 | — | Done |
 | 11 | L11 | [Linux Development Workflow](learning/L11-linux-dev-workflow.md) | 2 | T | M10 | 1–2 / 1–2 / 1 | Done |
-| 12 | L12 | [Bash and Build Automation](learning/L12-bash-build-automation.md) | 2 | T | L11 | 2–3 / 2–3 / 1 | Not started |
+| 12 | L12 | [Bash and Build Automation](learning/L12-bash-build-automation.md) | 2 | T | L11 | 2–3 / 2–3 / 1 | Done |
 | 13 | L13 | [GCC, Clang and Compilation](learning/L13-gcc-clang-compilation.md) | 2 | T | L12 | 2–3 / 2–3 / 1–2 | Not started |
 | 14 | L14 | [ELF and Linking](learning/L14-elf-linking.md) | 2 | E | L13 | 3–4 / 2–4 / 1–2 | Not started |
 | 15 | L15 | [POSIX File I/O](learning/L15-posix-file-io.md) | 2 | P | L13, M03, M08 | 3–4 / 4–6 / 2–3 | Not started |
@@ -339,9 +339,9 @@ Progress is tracked here and in each file's `Status` section (`Not started`, `In
 | 32 | L32 | [Sanitizers and Memory Diagnostics](learning/L32-sanitizers-memory-diagnostics.md) | 4 | T | L17, M19, M20, M21, M26 | 3–4 / 3–5 / 2–3 | Not started |
 | 33 | L33 | [V1 Linux Integration and Release](learning/L33-v1-linux-integration-release.md) | 4 | T | L30, L31, L32, M25, M24 | 1–2 / 4–8 / 3–5 | Not started |
 
-**Counts.** 33 practical development milestones: 11 completed (M01–M10, L11), 9 remaining C++ milestones (M18–M26) and 13 remaining Linux milestones (L12–L17, L27–L33). M00 is excluded, and the original M11 is counted only through its replacements (L15, L16). **Remaining: 22** — 8 project features (L15, L16, M19, M22, M23, M24, L28, L30), 6 practical exercises (L14, M18, M20, M21, L27, L29) and 8 engineering tooling milestones (L12, L13, L17, M25, M26, L31, L32, L33).
+**Counts.** 33 practical development milestones: 12 completed (M01–M10, L11, L12), 9 remaining C++ milestones (M18–M26) and 12 remaining Linux milestones (L13–L17, L27–L33). M00 is excluded, and the original M11 is counted only through its replacements (L15, L16). **Remaining: 21** — 8 project features (L15, L16, M19, M22, M23, M24, L28, L30), 6 practical exercises (L14, M18, M20, M21, L27, L29) and 7 engineering tooling milestones (L13, L17, M25, M26, L31, L32, L33).
 
-**Estimated remaining effort.** About 160–256 hours: learning 56–87, implementation 70–113, testing and documentation 34–56. These are rough ranges for planning, not a schedule or a deadline.
+**Estimated remaining effort.** About 155–249 hours: learning 54–84, implementation 68–110, testing and documentation 33–55. These are rough ranges for planning, not a schedule or a deadline.
 
 **Optional integrations.** M23, M22 and M24 are required V1 milestones, but the features they build are optional components: they are enabled by CMake options, off by default, and the portable core never depends on them.
 
